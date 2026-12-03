@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---------------------------------------------------------------------
+   * کفش تبریز — Sage design tokens (Phase 1)
+   * ------------------------------------------------------------------- */
+  --color-canvas: #FAFBF8;
+
+  --color-sage-50: #E9F5DB;
+  --color-sage-100: #CFE1B9;
+  --color-sage-200: #B5C99A;
+  --color-sage-400: #97A97C;
+  --color-sage-500: #87986A;
+  --color-sage-700: #5E6E46;
+
+  --color-ink: #1F2617;
+  --color-ink-muted: #525C46;
+
+  --radius-card: 10px;
+  --radius-pill: 22px;
+  --radius-tile: 8px;
+
+  --font-sans: var(--font-vazirmatn), Tahoma, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-sage-200);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sage-500);
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial muted-sage filter on OpenStreetMap tiles only; pin & popup stay crisp */
+.store-map-canvas .leaflet-tile-pane {
+  filter: saturate(0.32) sepia(0.14) hue-rotate(42deg) brightness(1.03) contrast(0.96);
+}
+
+.store-map-canvas .leaflet-control-zoom {
+  border: 1px solid var(--color-sage-100) !important;
+  border-radius: var(--radius-tile) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.store-map-canvas .leaflet-control-zoom a {
+  background-color: var(--color-canvas) !important;
+  color: var(--color-ink) !important;
+  border-bottom-color: var(--color-sage-100) !important;
+}
+
+.store-map-canvas .leaflet-control-zoom a:hover {
+  background-color: var(--color-sage-50) !important;
+}
+
+.store-map-canvas .leaflet-control-attribution {
+  background-color: rgba(250, 251, 248, 0.88) !important;
+  color: var(--color-ink-muted) !important;
+  font-size: 10px !important;
+}
+
+.store-map-canvas .leaflet-control-attribution a {
+  color: var(--color-sage-700) !important;
+}
+
+.store-map-canvas .leaflet-popup-content-wrapper,
+.store-map-canvas .leaflet-popup-tip {
+  background-color: var(--color-canvas) !important;
+  color: var(--color-ink) !important;
+  border: 1px solid var(--color-sage-100);
+  box-shadow: none !important;
+  border-radius: var(--radius-tile) !important;
+}

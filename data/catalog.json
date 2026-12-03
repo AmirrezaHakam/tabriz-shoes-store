@@ -1,0 +1,1889 @@
+{
+  "schemaVersion": 1,
+  "note": "داده‌های جایگزین فاز ۱ — نام‌ها، قیمت‌ها و تصاویر همگی نمونه‌اند. برای جایگزینی داده واقعی فقط همین فایل، فیلدهای تصویر را در colorways تغییر دهید.",
+  "products": [
+    {
+      "slug": "tb-101-men-sneaker",
+      "skuCode": "TB-101",
+      "title": "روزمره مردانه چرم طبیعی — مدل TB-101",
+      "subtitle": "قالب استاندارد • کفی طبی • مناسب استفاده روزمره",
+      "description": "کتونی چرم طبیعی با رویه یکدست و دوخت تقویت‌شده؛ کفی نرم آن برای پیاده‌روی‌های طولانی شهری طراحی شده است. قالب استاندارد و پاشنه کوتاه، استایل روزمره را با راحتی ترکیب می‌کند.",
+      "audience": "مردانه",
+      "category": "کتونی",
+      "material": "چرم طبیعی",
+      "tags": [
+        "کفش تبریز",
+        "کتونی",
+        "چرم طبیعی",
+        "اصفهان"
+      ],
+      "priceIrt": 3450000,
+      "compareAtIrt": 3980000,
+      "inStock": true,
+      "featured": true,
+      "popularity": 94,
+      "isPlaceholder": true,
+      "sizes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "colorways": [
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 3,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "روزمره مردانه چرم طبیعی — مدل TB-101 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "روزمره مردانه چرم طبیعی — مدل TB-101 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BR",
+          "name": "قهوه‌ای سوخته",
+          "hexCode": "#4A3120",
+          "stockQty": 5,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "روزمره مردانه چرم طبیعی — مدل TB-101 قهوه‌ای سوخته — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "روزمره مردانه چرم طبیعی — مدل TB-101 قهوه‌ای سوخته — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "WH",
+          "name": "سفید",
+          "hexCode": "#F1EFE7",
+          "stockQty": 7,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "روزمره مردانه چرم طبیعی — مدل TB-101 سفید — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "روزمره مردانه چرم طبیعی — مدل TB-101 سفید — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-102-men-sneaker",
+      "skuCode": "TB-102",
+      "title": "خیابانی مردانه جیر — مدل TB-102",
+      "subtitle": "قالب استاندارد • کفی طبی • مناسب استفاده روزمره",
+      "description": "قالب پهن و پنجه گرد، فضای کافی برای انگشتان فراهم می‌کند و رویه جیر نفس‌کشی مناسبی دارد. مناسب استفاده روزمره، دانشگاه و رفت‌وآمد شهری.",
+      "audience": "مردانه",
+      "category": "کتونی",
+      "material": "جیر",
+      "tags": [
+        "کفش تبریز",
+        "کتونی",
+        "جیر",
+        "اصفهان"
+      ],
+      "priceIrt": 2890000,
+      "compareAtIrt": 3290000,
+      "inStock": true,
+      "featured": false,
+      "popularity": 81,
+      "isPlaceholder": true,
+      "sizes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "colorways": [
+        {
+          "code": "OL",
+          "name": "زیتونی",
+          "hexCode": "#718355",
+          "stockQty": 4,
+          "storeStockQty": 1,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "خیابانی مردانه جیر — مدل TB-102 زیتونی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "خیابانی مردانه جیر — مدل TB-102 زیتونی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "NV",
+          "name": "سرمه‌ای",
+          "hexCode": "#22304A",
+          "stockQty": 6,
+          "storeStockQty": 3,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "خیابانی مردانه جیر — مدل TB-102 سرمه‌ای — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "خیابانی مردانه جیر — مدل TB-102 سرمه‌ای — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "GY",
+          "name": "خاکستری",
+          "hexCode": "#6F7469",
+          "stockQty": 8,
+          "storeStockQty": 1,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "خیابانی مردانه جیر — مدل TB-102 خاکستری — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "خیابانی مردانه جیر — مدل TB-102 خاکستری — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-103-men-sport",
+      "skuCode": "TB-103",
+      "title": "دویدن مردانه مش تنفسی — مدل TB-103",
+      "subtitle": "رویه تنفسی • زیره انعطاف‌پذیر • مناسب فعالیت روزانه",
+      "description": "رویه مش تنفسی سبک با پنل‌های تهویه، همراه با زیره انعطاف‌پذیر برای دویدن و پیاده‌روی سریع. پد ضربه‌گیر پاشنه، فشار وارد بر مفصل را کاهش می‌دهد.",
+      "audience": "مردانه",
+      "category": "اسپورت",
+      "material": "مش تنفسی",
+      "tags": [
+        "کفش تبریز",
+        "اسپورت",
+        "مش تنفسی",
+        "اصفهان"
+      ],
+      "priceIrt": 2450000,
+      "compareAtIrt": 2790000,
+      "inStock": true,
+      "featured": true,
+      "popularity": 88,
+      "isPlaceholder": true,
+      "sizes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "colorways": [
+        {
+          "code": "NV",
+          "name": "سرمه‌ای",
+          "hexCode": "#22304A",
+          "stockQty": 5,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "دویدن مردانه مش تنفسی — مدل TB-103 سرمه‌ای — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "دویدن مردانه مش تنفسی — مدل TB-103 سرمه‌ای — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 7,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "دویدن مردانه مش تنفسی — مدل TB-103 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "دویدن مردانه مش تنفسی — مدل TB-103 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "WH",
+          "name": "سفید",
+          "hexCode": "#F1EFE7",
+          "stockQty": 3,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "دویدن مردانه مش تنفسی — مدل TB-103 سفید — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "دویدن مردانه مش تنفسی — مدل TB-103 سفید — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-104-men-sport",
+      "skuCode": "TB-104",
+      "title": "باشگاهی مردانه چرم مصنوعی — مدل TB-104",
+      "subtitle": "رویه تنفسی • زیره انعطاف‌پذیر • مناسب فعالیت روزانه",
+      "description": "ساختار سبک و کفی قالب‌گیر برای فعالیت‌های ورزشی روزانه؛ دوخت دوبل و زیره چسبی، دوام را در استفاده مکرر بالا می‌برد.",
+      "audience": "مردانه",
+      "category": "اسپورت",
+      "material": "چرم مصنوعی",
+      "tags": [
+        "کفش تبریز",
+        "اسپورت",
+        "چرم مصنوعی",
+        "اصفهان"
+      ],
+      "priceIrt": 1980000,
+      "compareAtIrt": null,
+      "inStock": true,
+      "featured": false,
+      "popularity": 64,
+      "isPlaceholder": true,
+      "sizes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "colorways": [
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 6,
+          "storeStockQty": 3,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "باشگاهی مردانه چرم مصنوعی — مدل TB-104 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "باشگاهی مردانه چرم مصنوعی — مدل TB-104 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "GY",
+          "name": "خاکستری",
+          "hexCode": "#6F7469",
+          "stockQty": 8,
+          "storeStockQty": 1,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "باشگاهی مردانه چرم مصنوعی — مدل TB-104 خاکستری — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "باشگاهی مردانه چرم مصنوعی — مدل TB-104 خاکستری — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-105-men-formal",
+      "skuCode": "TB-105",
+      "title": "رسمی مردانه چرم طبیعی — مدل TB-105",
+      "subtitle": "پنجه باریک • آستر نرم • مناسب مراسم و محل کار",
+      "description": "مجلسی چرم طبیعی با پنجه باریک و خطوط مینیمال؛ مناسب مراسم رسمی، محل کار و مهمانی. آستر پارچه‌ای نرم، تعریق را کاهش می‌دهد.",
+      "audience": "مردانه",
+      "category": "مجلسی",
+      "material": "چرم طبیعی",
+      "tags": [
+        "کفش تبریز",
+        "مجلسی",
+        "چرم طبیعی",
+        "اصفهان"
+      ],
+      "priceIrt": 4250000,
+      "compareAtIrt": 4690000,
+      "inStock": true,
+      "featured": true,
+      "popularity": 90,
+      "isPlaceholder": true,
+      "sizes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "colorways": [
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 7,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://oxford/side",
+              "alt": "رسمی مردانه چرم طبیعی — مدل TB-105 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://oxford/top",
+              "alt": "رسمی مردانه چرم طبیعی — مدل TB-105 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BR",
+          "name": "قهوه‌ای سوخته",
+          "hexCode": "#4A3120",
+          "stockQty": 3,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://oxford/side",
+              "alt": "رسمی مردانه چرم طبیعی — مدل TB-105 قهوه‌ای سوخته — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://oxford/top",
+              "alt": "رسمی مردانه چرم طبیعی — مدل TB-105 قهوه‌ای سوخته — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-106-men-boot",
+      "skuCode": "TB-106",
+      "title": "زمستانه مردانه چرم طبیعی — مدل TB-106",
+      "subtitle": "ساق بلند • آستر گرم • مناسب فصل سرد",
+      "description": "قالب محکم با ساق جمع‌شونده و دوخت مقاوم؛ همراهی مطمئن برای زمستان. فضای داخلی پوشیده، گرما را حفظ می‌کند.",
+      "audience": "مردانه",
+      "category": "بوت",
+      "material": "چرم طبیعی",
+      "tags": [
+        "کفش تبریز",
+        "بوت",
+        "چرم طبیعی",
+        "اصفهان"
+      ],
+      "priceIrt": 4890000,
+      "compareAtIrt": null,
+      "inStock": true,
+      "featured": false,
+      "popularity": 76,
+      "isPlaceholder": true,
+      "sizes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "colorways": [
+        {
+          "code": "BR",
+          "name": "قهوه‌ای سوخته",
+          "hexCode": "#4A3120",
+          "stockQty": 8,
+          "storeStockQty": 1,
+          "images": [
+            {
+              "url": "placeholder://boot/side",
+              "alt": "زمستانه مردانه چرم طبیعی — مدل TB-106 قهوه‌ای سوخته — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://boot/top",
+              "alt": "زمستانه مردانه چرم طبیعی — مدل TB-106 قهوه‌ای سوخته — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 4,
+          "storeStockQty": 3,
+          "images": [
+            {
+              "url": "placeholder://boot/side",
+              "alt": "زمستانه مردانه چرم طبیعی — مدل TB-106 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://boot/top",
+              "alt": "زمستانه مردانه چرم طبیعی — مدل TB-106 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-107-men-sandal",
+      "skuCode": "TB-107",
+      "title": "تابستانه مردانه چرم طبیعی — مدل TB-107",
+      "subtitle": "تسمه قابل تنظیم • کفی سبک • مناسب تابستان",
+      "description": "صندل چرم طبیعی با تسمه‌های قابل تنظیم و کفی آناتومیک؛ سبک و خنک برای روزهای گرم. مناسب پیاده‌روی شهری و سفرهای تابستانی.",
+      "audience": "مردانه",
+      "category": "صندل",
+      "material": "چرم طبیعی",
+      "tags": [
+        "کفش تبریز",
+        "صندل",
+        "چرم طبیعی",
+        "اصفهان"
+      ],
+      "priceIrt": 1650000,
+      "compareAtIrt": null,
+      "inStock": true,
+      "featured": false,
+      "popularity": 70,
+      "isPlaceholder": true,
+      "sizes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "colorways": [
+        {
+          "code": "HN",
+          "name": "عسلی",
+          "hexCode": "#B27B3F",
+          "stockQty": 3,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://sandal/side",
+              "alt": "تابستانه مردانه چرم طبیعی — مدل TB-107 عسلی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sandal/top",
+              "alt": "تابستانه مردانه چرم طبیعی — مدل TB-107 عسلی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 5,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sandal/side",
+              "alt": "تابستانه مردانه چرم طبیعی — مدل TB-107 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sandal/top",
+              "alt": "تابستانه مردانه چرم طبیعی — مدل TB-107 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-108-men-sneaker",
+      "skuCode": "TB-108",
+      "title": "روزمره مردانه چرم مصنوعی — مدل TB-108",
+      "subtitle": "قالب استاندارد • کفی طبی • مناسب استفاده روزمره",
+      "description": "قالب پهن و پنجه گرد، فضای کافی برای انگشتان فراهم می‌کند و رویه چرم مصنوعی نفس‌کشی مناسبی دارد. مناسب استفاده روزمره، دانشگاه و رفت‌وآمد شهری.",
+      "audience": "مردانه",
+      "category": "کتونی",
+      "material": "چرم مصنوعی",
+      "tags": [
+        "کفش تبریز",
+        "کتونی",
+        "چرم مصنوعی",
+        "اصفهان"
+      ],
+      "priceIrt": 1790000,
+      "compareAtIrt": 2090000,
+      "inStock": false,
+      "featured": false,
+      "popularity": 55,
+      "isPlaceholder": true,
+      "sizes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "colorways": [
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 0,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "روزمره مردانه چرم مصنوعی — مدل TB-108 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "روزمره مردانه چرم مصنوعی — مدل TB-108 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "WH",
+          "name": "سفید",
+          "hexCode": "#F1EFE7",
+          "stockQty": 0,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "روزمره مردانه چرم مصنوعی — مدل TB-108 سفید — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "روزمره مردانه چرم مصنوعی — مدل TB-108 سفید — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-109-women-sneaker",
+      "skuCode": "TB-109",
+      "title": "روزمره زنانه چرم طبیعی — مدل TB-109",
+      "subtitle": "قالب استاندارد • کفی طبی • مناسب استفاده روزمره",
+      "description": "کتونی چرم طبیعی با رویه یکدست و دوخت تقویت‌شده؛ کفی نرم آن برای پیاده‌روی‌های طولانی شهری طراحی شده است. قالب استاندارد و پاشنه کوتاه، استایل روزمره را با راحتی ترکیب می‌کند.",
+      "audience": "زنانه",
+      "category": "کتونی",
+      "material": "چرم طبیعی",
+      "tags": [
+        "کفش تبریز",
+        "کتونی",
+        "چرم طبیعی",
+        "اصفهان"
+      ],
+      "priceIrt": 3150000,
+      "compareAtIrt": 3650000,
+      "inStock": true,
+      "featured": true,
+      "popularity": 93,
+      "isPlaceholder": true,
+      "sizes": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "colorways": [
+        {
+          "code": "CR",
+          "name": "کرم",
+          "hexCode": "#D8C7A6",
+          "stockQty": 5,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "روزمره زنانه چرم طبیعی — مدل TB-109 کرم — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "روزمره زنانه چرم طبیعی — مدل TB-109 کرم — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 7,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "روزمره زنانه چرم طبیعی — مدل TB-109 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "روزمره زنانه چرم طبیعی — مدل TB-109 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "OL",
+          "name": "زیتونی",
+          "hexCode": "#718355",
+          "stockQty": 3,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "روزمره زنانه چرم طبیعی — مدل TB-109 زیتونی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "روزمره زنانه چرم طبیعی — مدل TB-109 زیتونی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-110-women-sneaker",
+      "skuCode": "TB-110",
+      "title": "خیابانی زنانه جیر — مدل TB-110",
+      "subtitle": "قالب استاندارد • کفی طبی • مناسب استفاده روزمره",
+      "description": "قالب پهن و پنجه گرد، فضای کافی برای انگشتان فراهم می‌کند و رویه جیر نفس‌کشی مناسبی دارد. مناسب استفاده روزمره، دانشگاه و رفت‌وآمد شهری.",
+      "audience": "زنانه",
+      "category": "کتونی",
+      "material": "جیر",
+      "tags": [
+        "کفش تبریز",
+        "کتونی",
+        "جیر",
+        "اصفهان"
+      ],
+      "priceIrt": 2690000,
+      "compareAtIrt": null,
+      "inStock": true,
+      "featured": false,
+      "popularity": 84,
+      "isPlaceholder": true,
+      "sizes": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "colorways": [
+        {
+          "code": "RS",
+          "name": "صورتی",
+          "hexCode": "#D3A8AE",
+          "stockQty": 6,
+          "storeStockQty": 1,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "خیابانی زنانه جیر — مدل TB-110 صورتی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "خیابانی زنانه جیر — مدل TB-110 صورتی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "NV",
+          "name": "سرمه‌ای",
+          "hexCode": "#22304A",
+          "stockQty": 8,
+          "storeStockQty": 3,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "خیابانی زنانه جیر — مدل TB-110 سرمه‌ای — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "خیابانی زنانه جیر — مدل TB-110 سرمه‌ای — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BE",
+          "name": "بژ",
+          "hexCode": "#CBB79B",
+          "stockQty": 4,
+          "storeStockQty": 1,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "خیابانی زنانه جیر — مدل TB-110 بژ — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "خیابانی زنانه جیر — مدل TB-110 بژ — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-111-women-sport",
+      "skuCode": "TB-111",
+      "title": "پیاده‌روی زنانه مش تنفسی — مدل TB-111",
+      "subtitle": "رویه تنفسی • زیره انعطاف‌پذیر • مناسب فعالیت روزانه",
+      "description": "رویه مش تنفسی سبک با پنل‌های تهویه، همراه با زیره انعطاف‌پذیر برای دویدن و پیاده‌روی سریع. پد ضربه‌گیر پاشنه، فشار وارد بر مفصل را کاهش می‌دهد.",
+      "audience": "زنانه",
+      "category": "اسپورت",
+      "material": "مش تنفسی",
+      "tags": [
+        "کفش تبریز",
+        "اسپورت",
+        "مش تنفسی",
+        "اصفهان"
+      ],
+      "priceIrt": 2290000,
+      "compareAtIrt": 2590000,
+      "inStock": true,
+      "featured": false,
+      "popularity": 79,
+      "isPlaceholder": true,
+      "sizes": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "colorways": [
+        {
+          "code": "RS",
+          "name": "صورتی",
+          "hexCode": "#D3A8AE",
+          "stockQty": 7,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "پیاده‌روی زنانه مش تنفسی — مدل TB-111 صورتی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "پیاده‌روی زنانه مش تنفسی — مدل TB-111 صورتی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "GY",
+          "name": "خاکستری",
+          "hexCode": "#6F7469",
+          "stockQty": 3,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "پیاده‌روی زنانه مش تنفسی — مدل TB-111 خاکستری — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "پیاده‌روی زنانه مش تنفسی — مدل TB-111 خاکستری — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "WH",
+          "name": "سفید",
+          "hexCode": "#F1EFE7",
+          "stockQty": 5,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "پیاده‌روی زنانه مش تنفسی — مدل TB-111 سفید — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "پیاده‌روی زنانه مش تنفسی — مدل TB-111 سفید — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-112-women-sport",
+      "skuCode": "TB-112",
+      "title": "باشگاهی زنانه چرم مصنوعی — مدل TB-112",
+      "subtitle": "رویه تنفسی • زیره انعطاف‌پذیر • مناسب فعالیت روزانه",
+      "description": "ساختار سبک و کفی قالب‌گیر برای فعالیت‌های ورزشی روزانه؛ دوخت دوبل و زیره چسبی، دوام را در استفاده مکرر بالا می‌برد.",
+      "audience": "زنانه",
+      "category": "اسپورت",
+      "material": "چرم مصنوعی",
+      "tags": [
+        "کفش تبریز",
+        "اسپورت",
+        "چرم مصنوعی",
+        "اصفهان"
+      ],
+      "priceIrt": 1850000,
+      "compareAtIrt": null,
+      "inStock": true,
+      "featured": false,
+      "popularity": 61,
+      "isPlaceholder": true,
+      "sizes": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "colorways": [
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 8,
+          "storeStockQty": 3,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "باشگاهی زنانه چرم مصنوعی — مدل TB-112 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "باشگاهی زنانه چرم مصنوعی — مدل TB-112 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "TL",
+          "name": "آبی نفتی",
+          "hexCode": "#2E4A5C",
+          "stockQty": 4,
+          "storeStockQty": 1,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "باشگاهی زنانه چرم مصنوعی — مدل TB-112 آبی نفتی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "باشگاهی زنانه چرم مصنوعی — مدل TB-112 آبی نفتی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-113-women-formal",
+      "skuCode": "TB-113",
+      "title": "رسمی زنانه چرم طبیعی — مدل TB-113",
+      "subtitle": "پنجه باریک • آستر نرم • مناسب مراسم و محل کار",
+      "description": "مجلسی چرم طبیعی با پنجه باریک و خطوط مینیمال؛ مناسب مراسم رسمی، محل کار و مهمانی. آستر پارچه‌ای نرم، تعریق را کاهش می‌دهد.",
+      "audience": "زنانه",
+      "category": "مجلسی",
+      "material": "چرم طبیعی",
+      "tags": [
+        "کفش تبریز",
+        "مجلسی",
+        "چرم طبیعی",
+        "اصفهان"
+      ],
+      "priceIrt": 3980000,
+      "compareAtIrt": 4450000,
+      "inStock": true,
+      "featured": true,
+      "popularity": 91,
+      "isPlaceholder": true,
+      "sizes": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "colorways": [
+        {
+          "code": "BG",
+          "name": "شرابی",
+          "hexCode": "#6E2B3A",
+          "stockQty": 3,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://oxford/side",
+              "alt": "رسمی زنانه چرم طبیعی — مدل TB-113 شرابی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://oxford/top",
+              "alt": "رسمی زنانه چرم طبیعی — مدل TB-113 شرابی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 5,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://oxford/side",
+              "alt": "رسمی زنانه چرم طبیعی — مدل TB-113 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://oxford/top",
+              "alt": "رسمی زنانه چرم طبیعی — مدل TB-113 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "CR",
+          "name": "کرم",
+          "hexCode": "#D8C7A6",
+          "stockQty": 7,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://oxford/side",
+              "alt": "رسمی زنانه چرم طبیعی — مدل TB-113 کرم — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://oxford/top",
+              "alt": "رسمی زنانه چرم طبیعی — مدل TB-113 کرم — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-114-women-boot",
+      "skuCode": "TB-114",
+      "title": "زمستانه زنانه جیر — مدل TB-114",
+      "subtitle": "ساق بلند • آستر گرم • مناسب فصل سرد",
+      "description": "قالب محکم با ساق جمع‌شونده و دوخت مقاوم؛ همراهی مطمئن برای زمستان. فضای داخلی پوشیده، گرما را حفظ می‌کند.",
+      "audience": "زنانه",
+      "category": "بوت",
+      "material": "جیر",
+      "tags": [
+        "کفش تبریز",
+        "بوت",
+        "جیر",
+        "اصفهان"
+      ],
+      "priceIrt": 4450000,
+      "compareAtIrt": null,
+      "inStock": true,
+      "featured": false,
+      "popularity": 74,
+      "isPlaceholder": true,
+      "sizes": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "colorways": [
+        {
+          "code": "BR",
+          "name": "قهوه‌ای سوخته",
+          "hexCode": "#4A3120",
+          "stockQty": 4,
+          "storeStockQty": 1,
+          "images": [
+            {
+              "url": "placeholder://boot/side",
+              "alt": "زمستانه زنانه جیر — مدل TB-114 قهوه‌ای سوخته — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://boot/top",
+              "alt": "زمستانه زنانه جیر — مدل TB-114 قهوه‌ای سوخته — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 6,
+          "storeStockQty": 3,
+          "images": [
+            {
+              "url": "placeholder://boot/side",
+              "alt": "زمستانه زنانه جیر — مدل TB-114 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://boot/top",
+              "alt": "زمستانه زنانه جیر — مدل TB-114 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-115-women-sandal",
+      "skuCode": "TB-115",
+      "title": "تابستانه زنانه چرم طبیعی — مدل TB-115",
+      "subtitle": "تسمه قابل تنظیم • کفی سبک • مناسب تابستان",
+      "description": "صندل چرم طبیعی با تسمه‌های قابل تنظیم و کفی آناتومیک؛ سبک و خنک برای روزهای گرم. مناسب پیاده‌روی شهری و سفرهای تابستانی.",
+      "audience": "زنانه",
+      "category": "صندل",
+      "material": "چرم طبیعی",
+      "tags": [
+        "کفش تبریز",
+        "صندل",
+        "چرم طبیعی",
+        "اصفهان"
+      ],
+      "priceIrt": 1490000,
+      "compareAtIrt": null,
+      "inStock": true,
+      "featured": false,
+      "popularity": 83,
+      "isPlaceholder": true,
+      "sizes": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "colorways": [
+        {
+          "code": "KH",
+          "name": "خاکی",
+          "hexCode": "#B3A17C",
+          "stockQty": 5,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://sandal/side",
+              "alt": "تابستانه زنانه چرم طبیعی — مدل TB-115 خاکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sandal/top",
+              "alt": "تابستانه زنانه چرم طبیعی — مدل TB-115 خاکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "HN",
+          "name": "عسلی",
+          "hexCode": "#B27B3F",
+          "stockQty": 7,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sandal/side",
+              "alt": "تابستانه زنانه چرم طبیعی — مدل TB-115 عسلی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sandal/top",
+              "alt": "تابستانه زنانه چرم طبیعی — مدل TB-115 عسلی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 3,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://sandal/side",
+              "alt": "تابستانه زنانه چرم طبیعی — مدل TB-115 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sandal/top",
+              "alt": "تابستانه زنانه چرم طبیعی — مدل TB-115 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-116-women-sandal",
+      "skuCode": "TB-116",
+      "title": "ساحلی زنانه چرم مصنوعی — مدل TB-116",
+      "subtitle": "تسمه قابل تنظیم • کفی سبک • مناسب تابستان",
+      "description": "طراحی باز با بندهای محکم و زیره ضدلغزش؛ انتخابی ساده برای تابستان. رویه چرم مصنوعی انعطاف‌پذیر است و به‌راحتی با پای شما شکل می‌گیرد.",
+      "audience": "زنانه",
+      "category": "صندل",
+      "material": "چرم مصنوعی",
+      "tags": [
+        "کفش تبریز",
+        "صندل",
+        "چرم مصنوعی",
+        "اصفهان"
+      ],
+      "priceIrt": 980000,
+      "compareAtIrt": null,
+      "inStock": true,
+      "featured": false,
+      "popularity": 58,
+      "isPlaceholder": true,
+      "sizes": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "colorways": [
+        {
+          "code": "WH",
+          "name": "سفید",
+          "hexCode": "#F1EFE7",
+          "stockQty": 6,
+          "storeStockQty": 3,
+          "images": [
+            {
+              "url": "placeholder://sandal/side",
+              "alt": "ساحلی زنانه چرم مصنوعی — مدل TB-116 سفید — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sandal/top",
+              "alt": "ساحلی زنانه چرم مصنوعی — مدل TB-116 سفید — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BE",
+          "name": "بژ",
+          "hexCode": "#CBB79B",
+          "stockQty": 8,
+          "storeStockQty": 1,
+          "images": [
+            {
+              "url": "placeholder://sandal/side",
+              "alt": "ساحلی زنانه چرم مصنوعی — مدل TB-116 بژ — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sandal/top",
+              "alt": "ساحلی زنانه چرم مصنوعی — مدل TB-116 بژ — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-117-kids-sneaker",
+      "skuCode": "TB-117",
+      "title": "مدرسه بچگانه مش تنفسی — مدل TB-117",
+      "subtitle": "قالب استاندارد • کفی طبی • مناسب استفاده روزمره",
+      "description": "کتونی مش تنفسی با رویه یکدست و دوخت تقویت‌شده؛ کفی نرم آن برای پیاده‌روی‌های طولانی شهری طراحی شده است. قالب استاندارد و پاشنه کوتاه، استایل روزمره را با راحتی ترکیب می‌کند.",
+      "audience": "بچگانه",
+      "category": "کتونی",
+      "material": "مش تنفسی",
+      "tags": [
+        "کفش تبریز",
+        "کتونی",
+        "مش تنفسی",
+        "اصفهان"
+      ],
+      "priceIrt": 1250000,
+      "compareAtIrt": 1390000,
+      "inStock": true,
+      "featured": true,
+      "popularity": 86,
+      "isPlaceholder": true,
+      "sizes": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "colorways": [
+        {
+          "code": "NV",
+          "name": "سرمه‌ای",
+          "hexCode": "#22304A",
+          "stockQty": 7,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "مدرسه بچگانه مش تنفسی — مدل TB-117 سرمه‌ای — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "مدرسه بچگانه مش تنفسی — مدل TB-117 سرمه‌ای — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "WH",
+          "name": "سفید",
+          "hexCode": "#F1EFE7",
+          "stockQty": 3,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "مدرسه بچگانه مش تنفسی — مدل TB-117 سفید — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "مدرسه بچگانه مش تنفسی — مدل TB-117 سفید — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "RS",
+          "name": "صورتی",
+          "hexCode": "#D3A8AE",
+          "stockQty": 5,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "مدرسه بچگانه مش تنفسی — مدل TB-117 صورتی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "مدرسه بچگانه مش تنفسی — مدل TB-117 صورتی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-118-kids-sneaker",
+      "skuCode": "TB-118",
+      "title": "روزمره بچگانه چرم مصنوعی — مدل TB-118",
+      "subtitle": "قالب استاندارد • کفی طبی • مناسب استفاده روزمره",
+      "description": "قالب پهن و پنجه گرد، فضای کافی برای انگشتان فراهم می‌کند و رویه چرم مصنوعی نفس‌کشی مناسبی دارد. مناسب استفاده روزمره، دانشگاه و رفت‌وآمد شهری.",
+      "audience": "بچگانه",
+      "category": "کتونی",
+      "material": "چرم مصنوعی",
+      "tags": [
+        "کفش تبریز",
+        "کتونی",
+        "چرم مصنوعی",
+        "اصفهان"
+      ],
+      "priceIrt": 1090000,
+      "compareAtIrt": null,
+      "inStock": true,
+      "featured": false,
+      "popularity": 67,
+      "isPlaceholder": true,
+      "sizes": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "colorways": [
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 8,
+          "storeStockQty": 1,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "روزمره بچگانه چرم مصنوعی — مدل TB-118 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "روزمره بچگانه چرم مصنوعی — مدل TB-118 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "RS",
+          "name": "صورتی",
+          "hexCode": "#D3A8AE",
+          "stockQty": 4,
+          "storeStockQty": 3,
+          "images": [
+            {
+              "url": "placeholder://sneaker/side",
+              "alt": "روزمره بچگانه چرم مصنوعی — مدل TB-118 صورتی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sneaker/top",
+              "alt": "روزمره بچگانه چرم مصنوعی — مدل TB-118 صورتی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-119-kids-sport",
+      "skuCode": "TB-119",
+      "title": "ورزشی بچگانه مش تنفسی — مدل TB-119",
+      "subtitle": "رویه تنفسی • زیره انعطاف‌پذیر • مناسب فعالیت روزانه",
+      "description": "رویه مش تنفسی سبک با پنل‌های تهویه، همراه با زیره انعطاف‌پذیر برای دویدن و پیاده‌روی سریع. پد ضربه‌گیر پاشنه، فشار وارد بر مفصل را کاهش می‌دهد.",
+      "audience": "بچگانه",
+      "category": "اسپورت",
+      "material": "مش تنفسی",
+      "tags": [
+        "کفش تبریز",
+        "اسپورت",
+        "مش تنفسی",
+        "اصفهان"
+      ],
+      "priceIrt": 1350000,
+      "compareAtIrt": 1550000,
+      "inStock": true,
+      "featured": true,
+      "popularity": 80,
+      "isPlaceholder": true,
+      "sizes": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "colorways": [
+        {
+          "code": "TL",
+          "name": "آبی نفتی",
+          "hexCode": "#2E4A5C",
+          "stockQty": 3,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "ورزشی بچگانه مش تنفسی — مدل TB-119 آبی نفتی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "ورزشی بچگانه مش تنفسی — مدل TB-119 آبی نفتی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 5,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "ورزشی بچگانه مش تنفسی — مدل TB-119 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "ورزشی بچگانه مش تنفسی — مدل TB-119 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-120-kids-sport",
+      "skuCode": "TB-120",
+      "title": "باشگاهی بچگانه چرم مصنوعی — مدل TB-120",
+      "subtitle": "رویه تنفسی • زیره انعطاف‌پذیر • مناسب فعالیت روزانه",
+      "description": "ساختار سبک و کفی قالب‌گیر برای فعالیت‌های ورزشی روزانه؛ دوخت دوبل و زیره چسبی، دوام را در استفاده مکرر بالا می‌برد.",
+      "audience": "بچگانه",
+      "category": "اسپورت",
+      "material": "چرم مصنوعی",
+      "tags": [
+        "کفش تبریز",
+        "اسپورت",
+        "چرم مصنوعی",
+        "اصفهان"
+      ],
+      "priceIrt": 990000,
+      "compareAtIrt": null,
+      "inStock": false,
+      "featured": false,
+      "popularity": 52,
+      "isPlaceholder": true,
+      "sizes": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "colorways": [
+        {
+          "code": "GY",
+          "name": "خاکستری",
+          "hexCode": "#6F7469",
+          "stockQty": 0,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "باشگاهی بچگانه چرم مصنوعی — مدل TB-120 خاکستری — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "باشگاهی بچگانه چرم مصنوعی — مدل TB-120 خاکستری — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "WH",
+          "name": "سفید",
+          "hexCode": "#F1EFE7",
+          "stockQty": 0,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sport/side",
+              "alt": "باشگاهی بچگانه چرم مصنوعی — مدل TB-120 سفید — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sport/top",
+              "alt": "باشگاهی بچگانه چرم مصنوعی — مدل TB-120 سفید — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-121-kids-formal",
+      "skuCode": "TB-121",
+      "title": "رسمی بچگانه چرم طبیعی — مدل TB-121",
+      "subtitle": "پنجه باریک • آستر نرم • مناسب مراسم و محل کار",
+      "description": "مجلسی چرم طبیعی با پنجه باریک و خطوط مینیمال؛ مناسب مراسم رسمی، محل کار و مهمانی. آستر پارچه‌ای نرم، تعریق را کاهش می‌دهد.",
+      "audience": "بچگانه",
+      "category": "مجلسی",
+      "material": "چرم طبیعی",
+      "tags": [
+        "کفش تبریز",
+        "مجلسی",
+        "چرم طبیعی",
+        "اصفهان"
+      ],
+      "priceIrt": 1890000,
+      "compareAtIrt": null,
+      "inStock": true,
+      "featured": false,
+      "popularity": 63,
+      "isPlaceholder": true,
+      "sizes": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "colorways": [
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 5,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://oxford/side",
+              "alt": "رسمی بچگانه چرم طبیعی — مدل TB-121 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://oxford/top",
+              "alt": "رسمی بچگانه چرم طبیعی — مدل TB-121 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BR",
+          "name": "قهوه‌ای سوخته",
+          "hexCode": "#4A3120",
+          "stockQty": 7,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://oxford/side",
+              "alt": "رسمی بچگانه چرم طبیعی — مدل TB-121 قهوه‌ای سوخته — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://oxford/top",
+              "alt": "رسمی بچگانه چرم طبیعی — مدل TB-121 قهوه‌ای سوخته — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-122-kids-boot",
+      "skuCode": "TB-122",
+      "title": "زمستانه بچگانه چرم مصنوعی — مدل TB-122",
+      "subtitle": "ساق بلند • آستر گرم • مناسب فصل سرد",
+      "description": "قالب محکم با ساق جمع‌شونده و دوخت مقاوم؛ همراهی مطمئن برای زمستان. فضای داخلی پوشیده، گرما را حفظ می‌کند.",
+      "audience": "بچگانه",
+      "category": "بوت",
+      "material": "چرم مصنوعی",
+      "tags": [
+        "کفش تبریز",
+        "بوت",
+        "چرم مصنوعی",
+        "اصفهان"
+      ],
+      "priceIrt": 2150000,
+      "compareAtIrt": null,
+      "inStock": true,
+      "featured": false,
+      "popularity": 69,
+      "isPlaceholder": true,
+      "sizes": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "colorways": [
+        {
+          "code": "BR",
+          "name": "قهوه‌ای سوخته",
+          "hexCode": "#4A3120",
+          "stockQty": 6,
+          "storeStockQty": 1,
+          "images": [
+            {
+              "url": "placeholder://boot/side",
+              "alt": "زمستانه بچگانه چرم مصنوعی — مدل TB-122 قهوه‌ای سوخته — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://boot/top",
+              "alt": "زمستانه بچگانه چرم مصنوعی — مدل TB-122 قهوه‌ای سوخته — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "BK",
+          "name": "مشکی",
+          "hexCode": "#1F2617",
+          "stockQty": 8,
+          "storeStockQty": 3,
+          "images": [
+            {
+              "url": "placeholder://boot/side",
+              "alt": "زمستانه بچگانه چرم مصنوعی — مدل TB-122 مشکی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://boot/top",
+              "alt": "زمستانه بچگانه چرم مصنوعی — مدل TB-122 مشکی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-123-kids-sandal",
+      "skuCode": "TB-123",
+      "title": "تابستانه بچگانه جیر — مدل TB-123",
+      "subtitle": "تسمه قابل تنظیم • کفی سبک • مناسب تابستان",
+      "description": "صندل جیر با تسمه‌های قابل تنظیم و کفی آناتومیک؛ سبک و خنک برای روزهای گرم. مناسب پیاده‌روی شهری و سفرهای تابستانی.",
+      "audience": "بچگانه",
+      "category": "صندل",
+      "material": "جیر",
+      "tags": [
+        "کفش تبریز",
+        "صندل",
+        "جیر",
+        "اصفهان"
+      ],
+      "priceIrt": 790000,
+      "compareAtIrt": null,
+      "inStock": true,
+      "featured": false,
+      "popularity": 71,
+      "isPlaceholder": true,
+      "sizes": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "colorways": [
+        {
+          "code": "HN",
+          "name": "عسلی",
+          "hexCode": "#B27B3F",
+          "stockQty": 7,
+          "storeStockQty": 2,
+          "images": [
+            {
+              "url": "placeholder://sandal/side",
+              "alt": "تابستانه بچگانه جیر — مدل TB-123 عسلی — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sandal/top",
+              "alt": "تابستانه بچگانه جیر — مدل TB-123 عسلی — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "CR",
+          "name": "کرم",
+          "hexCode": "#D8C7A6",
+          "stockQty": 3,
+          "storeStockQty": 0,
+          "images": [
+            {
+              "url": "placeholder://sandal/side",
+              "alt": "تابستانه بچگانه جیر — مدل TB-123 کرم — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sandal/top",
+              "alt": "تابستانه بچگانه جیر — مدل TB-123 کرم — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tb-124-kids-sandal",
+      "skuCode": "TB-124",
+      "title": "ساحلی بچگانه مش تنفسی — مدل TB-124",
+      "subtitle": "تسمه قابل تنظیم • کفی سبک • مناسب تابستان",
+      "description": "طراحی باز با بندهای محکم و زیره ضدلغزش؛ انتخابی ساده برای تابستان. رویه مش تنفسی انعطاف‌پذیر است و به‌راحتی با پای شما شکل می‌گیرد.",
+      "audience": "بچگانه",
+      "category": "صندل",
+      "material": "مش تنفسی",
+      "tags": [
+        "کفش تبریز",
+        "صندل",
+        "مش تنفسی",
+        "اصفهان"
+      ],
+      "priceIrt": 690000,
+      "compareAtIrt": null,
+      "inStock": true,
+      "featured": false,
+      "popularity": 49,
+      "isPlaceholder": true,
+      "sizes": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "colorways": [
+        {
+          "code": "WH",
+          "name": "سفید",
+          "hexCode": "#F1EFE7",
+          "stockQty": 8,
+          "storeStockQty": 3,
+          "images": [
+            {
+              "url": "placeholder://sandal/side",
+              "alt": "ساحلی بچگانه مش تنفسی — مدل TB-124 سفید — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sandal/top",
+              "alt": "ساحلی بچگانه مش تنفسی — مدل TB-124 سفید — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        },
+        {
+          "code": "NV",
+          "name": "سرمه‌ای",
+          "hexCode": "#22304A",
+          "stockQty": 4,
+          "storeStockQty": 1,
+          "images": [
+            {
+              "url": "placeholder://sandal/side",
+              "alt": "ساحلی بچگانه مش تنفسی — مدل TB-124 سرمه‌ای — نمای کناری",
+              "angle": "side"
+            },
+            {
+              "url": "placeholder://sandal/top",
+              "alt": "ساحلی بچگانه مش تنفسی — مدل TB-124 سرمه‌ای — نمای از بالا",
+              "angle": "top"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
