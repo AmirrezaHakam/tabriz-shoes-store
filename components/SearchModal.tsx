@@ -178,6 +178,8 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
               <Search className="h-4.5 w-4.5 shrink-0 text-sage-700" strokeWidth={1.8} />
               <input
                 ref={inputRef}
+                id="search-modal-input"
+                name="q"
                 type="search"
                 value={query}
                 onChange={(event) => handleQueryChange(event.target.value)}
