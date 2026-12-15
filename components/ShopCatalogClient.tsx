@@ -583,7 +583,7 @@ export function ShopCatalogClient({
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       {/* Page Title */}
       <div className="border-b border-sage-100 pb-6">
-        <p className="text-xs font-medium text-sage-700">کلکسیون کفش تبریز</p>
+        <p className="text-xs font-medium text-sage-700">کلکسیون کیف و کفش تبریز</p>
         <div className="mt-2 flex flex-wrap items-baseline justify-between gap-4">
           <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             {filters.audience

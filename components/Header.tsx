@@ -150,7 +150,7 @@ export function Header() {
 
             <Link href="/" className="flex items-baseline gap-2.5">
               <span className="text-lg font-extrabold tracking-tight text-ink sm:text-xl">
-                کفش تبریز
+                کیف و کفش تبریز
               </span>
               <span className="hidden text-xs text-ink-muted sm:inline">اصفهان</span>
             </Link>
@@ -229,7 +229,7 @@ export function Header() {
                   onClick={() => setMobileMenuPath(null)}
                   className="text-base font-extrabold text-ink"
                 >
-                  کفش تبریز
+                  کیف و کفش تبریز
                 </Link>
                 <button
                   type="button"
@@ -270,6 +270,14 @@ export function Header() {
                   <span className="tabular-nums">{formatWorkingHours(todayHours)}</span>
                 </div>
                 <p className="mt-2 leading-5 text-ink-muted">{storeConfig.address.line}</p>
+                <a
+                  href={storeConfig.telegramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-2 inline-flex font-semibold text-sage-700 hover:text-[#5E6E46]"
+                >
+                  پشتیبانی و سفارش در تلگرام {storeConfig.telegramHandle}
+                </a>
               </div>
             </motion.aside>
           </div>

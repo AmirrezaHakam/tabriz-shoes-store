@@ -1,12 +1,12 @@
-# کفش تبریز — Tabriz Shoes Storefront
+# کیف و کفش تبریز — Tabriz Bags & Shoes Storefront
 
-An omnichannel Persian (RTL) footwear storefront and physical showroom companion for **کفش تبریز**, a footwear shop in Isfahan, Iran. Built with an editorial Sage design system, atomic inventory management, Persian synonym search, interactive physical store discovery, and an integrated operations dashboard.
+An omnichannel Persian (RTL) bags and footwear storefront and physical showroom companion for **کیف و کفش تبریز**, a leather goods and footwear shop in Isfahan, Iran. Built with an editorial Sage design system, atomic inventory management, Persian synonym search, interactive physical store discovery, and an integrated operations dashboard.
 
 ---
 
 ## Overview
 
-- **Omnichannel Experience:** Online ordering with nationwide shipping (`ارسال پستی`) alongside free 24-hour in-store try-on holds (`رزرو برای پرو حضوری`) at the Isfahan showroom.
+- **Omnichannel Experience:** Online ordering with nationwide postal shipping or Isfahan in-city courier (`بر اساس تعرفه پست`) alongside free 24-hour in-store try-on holds (`رزرو برای پرو حضوری`) at the Isfahan showroom.
 - **Editorial RTL Craft:** `dir="rtl"`, `lang="fa"`, `Vazirmatn` typography, CSS logical properties (`ps-*`/`pe-*`/`ms-*`/`me-*`), Persian digit and Toman currency formatting (`tabular-nums`), and tactile SVG paper grain (`feTurbulence`) over flat Sage tonal bands (`#FAFBF8` / `#E9F5DB` / `#5E6E46`).
 - **Offline-Resilient Stack:** Ships with 24 seeded products, 57 colorways, 410 size/colorway variants, and deterministic inline SVG studio illustrations (`StudioShoe`) that automatically switch to `next/image` once real product photography is supplied.
 
@@ -31,7 +31,7 @@ An omnichannel Persian (RTL) footwear storefront and physical showroom companion
 - `/shop` — URL-synced faceted catalog with audience-aware EU size grids (`40–45`, `36–41`, `26–35`), live facet counts, and mobile filter drawer
 - `/product/[slug]` — 35/65 gallery & buy-box split, dual-angle crossfade, `SizeGuideModal`, `ReserveModal`, and related products
 - `/checkout` — Two-column editorial checkout with delivery/pickup toggle and tracking-code receipt
-- `/stores` — Isfahan showroom details, live `Asia/Tehran` open/closed status, weekly hours, and Leaflet map
+- `/stores` — Isfahan showroom details, live `Asia/Tehran` split-shift open/closed status, weekly hours, shipping/exchange policies, and Leaflet map
 - `/admin` — Password-protected operations dashboard (reservations, orders, inline warehouse & in-store variant stock editor)
 - `/styleguide` — Isolated Phase 1 design-token and component verification workbench
 
@@ -131,7 +131,7 @@ The same Prisma schema runs in two modes:
 1. **Replace Catalog & Product Photography:**
    Drop real `.webp` or `.jpg` product photos into `public/images/products/` (e.g. `tb-101-black-side.webp`, `tb-101-black-top.webp`), then update `data/catalog.json` with your real SKUs, Toman prices (`priceIrt`), sizes, and image URLs (`/images/products/...` instead of `placeholder://<shape>/<side|top>`). `ProductImage` automatically renders `next/image` for non-placeholder paths.
 2. **Update Storefront & Map Metadata:**
-   Edit `lib/store-config.ts` to replace the placeholder Isfahan street address, phone number, email, `coordinates` (`lat`, `lng`), and `workingHours`.
+   Store identity, contact channels, split-shift `workingHours`, exact `coordinates` (`lat`, `lng`), map links, and shipping/exchange policies all live in `lib/store-config.ts`.
 3. **Reseed & Re-index:**
    Run the database seed and search sync scripts so SQLite and Meilisearch reflect your real inventory:
 

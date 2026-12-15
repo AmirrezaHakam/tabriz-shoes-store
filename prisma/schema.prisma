@@ -1,4 +1,4 @@
-// کفش تبریز — Phase 1 data model
+// کیف و کفش تبریز — Phase 1 data model
 // SQLite does not support native enums, so Persian union values are stored as
 // strings and validated at the TypeScript boundary (see lib/catalog.ts).
 

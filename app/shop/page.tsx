@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "کلکسیون محصولات",
   description:
-    "جستجو و فیلتر انواع کفش مردانه، زنانه و بچگانه چرم طبیعی، کتونی، اسپورت، مجلسی، بوت و صندل در کفش تبریز.",
+    "جستجو و فیلتر انواع کیف و کفش مردانه، زنانه و بچگانه چرم طبیعی، کتونی، اسپورت، مجلسی، بوت و صندل در کیف و کفش تبریز.",
 };
 
 function toNormalizedQueryString(

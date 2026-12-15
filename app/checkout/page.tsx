@@ -7,7 +7,7 @@ import { GrainOverlay } from "@/components/GrainOverlay";
 import { ProductImage } from "@/components/ProductImage";
 import { useCartHydration, useCartStore } from "@/lib/cart-store";
 import { formatIrt, toPersianDigits } from "@/lib/format";
-import { storeConfig } from "@/lib/store-config";
+import { storeConfig, storePolicies } from "@/lib/store-config";
 
 type DeliveryMethod = "SHIPPING" | "STORE_PICKUP";
 
@@ -151,18 +151,32 @@ export default function CheckoutPage() {
 
             <dl className="divide-y divide-sage-100 text-sm">
               <div className="flex items-center justify-between gap-4 py-3.5">
-                <dt className="text-ink-muted">مبلغ کل</dt>
+                <dt className="text-ink-muted">جمع کالاها</dt>
                 <dd className="font-bold tabular-nums text-ink">{formatIrt(success.totalIrt)}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-3.5">
+                <dt className="text-ink-muted">هزینه ارسال</dt>
+                <dd className="text-end font-medium text-ink">
+                  {success.deliveryMethod === "STORE_PICKUP"
+                    ? "تحویل حضوری — بدون هزینه ارسال"
+                    : storePolicies.shipping.cost}
+                </dd>
               </div>
               <div className="flex items-center justify-between gap-4 py-3.5">
                 <dt className="text-ink-muted">روش تحویل</dt>
                 <dd className="font-medium text-ink">
                   {success.deliveryMethod === "STORE_PICKUP"
                     ? "تحویل حضوری در فروشگاه اصفهان"
-                    : "ارسال پستی"}
+                    : "ارسال پستی / پیک درون‌شهری"}
                 </dd>
               </div>
             </dl>
+
+            {success.deliveryMethod === "SHIPPING" ? (
+              <p className="mt-4 text-xs leading-6 text-ink-muted">
+                {storePolicies.shipping.note}
+              </p>
+            ) : null}
 
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-sage-100 pt-6">
               <Link
@@ -269,9 +283,11 @@ export default function CheckoutPage() {
                   ) : null}
                 </span>
                 <div>
-                  <span className="block text-sm font-semibold text-ink">ارسال پستی</span>
+                  <span className="block text-sm font-semibold text-ink">
+                    ارسال پستی به سراسر کشور
+                  </span>
                   <span className="mt-1 block text-xs leading-5 text-ink-muted">
-                    ارسال با پست پیشتاز از اصفهان به سراسر ایران
+                    پست به سراسر ایران یا پیک درون‌شهری اصفهان پس از هماهنگی
                   </span>
                 </div>
               </label>
@@ -307,7 +323,7 @@ export default function CheckoutPage() {
                     تحویل حضوری در فروشگاه اصفهان
                   </span>
                   <span className="mt-1 block text-xs leading-5 text-ink-muted">
-                    آماده‌سازی برای تحویل و پرو در شعبه چهارباغ بالا
+                    آماده‌سازی برای تحویل و پرو در شعبه {storeConfig.address.district}
                   </span>
                 </div>
               </label>
@@ -381,6 +397,17 @@ export default function CheckoutPage() {
             >
               {submitting ? "در حال ثبت سفارش..." : "ثبت نهایی سفارش"}
             </button>
+            <p className="mt-3 text-xs leading-6 text-ink-muted">
+              برای هماهنگی سفارش یا تعویض سایز در تلگرام پیام دهید:{" "}
+              <a
+                href={storeConfig.telegramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-sage-700 underline-offset-4 hover:text-[#5E6E46] hover:underline"
+              >
+                {storeConfig.telegramHandle}
+              </a>
+            </p>
           </div>
         </form>
 
@@ -441,12 +468,35 @@ export default function CheckoutPage() {
                   ))}
                 </ul>
 
-                <div className="mt-2 flex items-center justify-between border-t border-sage-100 pt-4 text-sm">
-                  <span className="font-medium text-ink-muted">جمع کل قابل پرداخت</span>
-                  <span className="text-base font-extrabold tabular-nums text-ink">
-                    {formatIrt(subtotal)}
-                  </span>
+                <div className="mt-2 space-y-2.5 border-t border-sage-100 pt-4 text-sm">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-ink-muted">روش تحویل</span>
+                    <span className="font-medium text-ink">
+                      {form.deliveryMethod === "STORE_PICKUP"
+                        ? "تحویل حضوری در اصفهان"
+                        : "ارسال پستی / پیک درون‌شهری"}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-ink-muted">هزینه ارسال</span>
+                    <span className="font-medium text-ink">
+                      {form.deliveryMethod === "STORE_PICKUP"
+                        ? "بدون هزینه"
+                        : storePolicies.shipping.cost}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 border-t border-sage-100 pt-3">
+                    <span className="font-medium text-ink-muted">جمع کالاها</span>
+                    <span className="text-base font-extrabold tabular-nums text-ink">
+                      {formatIrt(subtotal)}
+                    </span>
+                  </div>
                 </div>
+                <p className="mt-3 text-xs leading-6 text-ink-muted">
+                  {form.deliveryMethod === "STORE_PICKUP"
+                    ? "هزینه ارسال ندارد؛ تحویل و پرو در شعبه اصفهان انجام می‌شود."
+                    : storePolicies.shipping.note}
+                </p>
               </>
             )}
           </div>

@@ -96,6 +96,8 @@ export async function POST(request: Request) {
         return { conflict: { error: "موجودی برخی کالاها کافی نیست.", outOfStock } } as const;
       }
 
+      // Product subtotal only: postal/courier shipping is tariff-based and is
+      // settled with the customer after checkout, never as a fixed charge here.
       let totalIrt = 0;
       const orderItemsData = items.map((item) => {
         const variant = byId.get(item.variantId)!;

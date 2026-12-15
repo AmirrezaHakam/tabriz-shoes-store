@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { toPersianDigits } from "@/lib/format";
 import {
   formatWorkingHours,
   getMapLinks,
@@ -39,8 +38,8 @@ export function Footer() {
           <div className="md:pe-8">
             <p className="text-lg font-extrabold text-ink">{storeConfig.name}</p>
             <p className="mt-2 max-w-xs text-sm leading-6 text-ink-muted">
-              منتخب کفش‌های چرم طبیعی تبریز و مدل‌های روزمره با عرضه حضوری در اصفهان و ارسال
-              سراسری.
+              منتخب کیف و کفش‌های چرم طبیعی تبریز و مدل‌های روزمره با عرضه حضوری در اصفهان و
+              ارسال سراسری.
             </p>
             <ul className="mt-6 grid grid-cols-2 gap-y-2.5 text-sm">
               {CATEGORY_LINKS.map((item) => (
@@ -75,9 +74,24 @@ export function Footer() {
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 py-2.5">
-                <dt className="text-ink-muted">تلفن</dt>
-                <dd dir="ltr" className="tabular-nums text-ink">
-                  {toPersianDigits(storeConfig.phone)}
+                <dt className="text-ink-muted">تلفن ثابت</dt>
+                <dd className="tabular-nums text-ink">
+                  <a href={`tel:${storeConfig.phone}`} className="hover:text-sage-700">
+                    {storeConfig.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-2.5">
+                <dt className="text-ink-muted">موبایل / واتساپ</dt>
+                <dd className="tabular-nums text-ink">
+                  <a
+                    href={storeConfig.whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-sage-700"
+                  >
+                    {storeConfig.mobileDisplay}
+                  </a>
                 </dd>
               </div>
             </dl>
@@ -122,28 +136,30 @@ export function Footer() {
 
             <div className="mt-6 border-t border-sage-100 pt-4">
               <p className="text-xs text-ink-muted">ارتباط و شبکه‌های اجتماعی</p>
-              <div className="mt-2.5 flex flex-wrap items-center gap-5 text-xs font-medium text-ink">
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-ink">
                 <a
-                  href={`mailto:${storeConfig.email}`}
-                  className="transition-colors hover:text-sage-700"
+                  href={storeConfig.telegramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-sage-700 transition-colors hover:text-[#5E6E46]"
                 >
-                  ایمیل پشتیبانی
+                  تلگرام {storeConfig.telegramHandle}
                 </a>
                 <a
-                  href="https://instagram.com"
+                  href={storeConfig.whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="transition-colors hover:text-sage-700"
                 >
-                  اینستاگرام
+                  واتساپ {storeConfig.mobileDisplay}
                 </a>
                 <a
-                  href="https://t.me"
+                  href={storeConfig.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="transition-colors hover:text-sage-700"
                 >
-                  تلگرام
+                  اینستاگرام {storeConfig.instagramHandle}
                 </a>
               </div>
             </div>
@@ -151,7 +167,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-sage-100 pt-6 text-xs text-ink-muted">
-          <p>کفش تبریز — اصالت چرم تبریز در اصفهان</p>
+          <p>{storeConfig.name} — کیف و کفش چرم در اصفهان</p>
           <p>ارسال سراسری · امکان تست سایز حضوری در شعبه اصفهان</p>
         </div>
       </div>

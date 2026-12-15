@@ -5,7 +5,7 @@ import { isAdminAuthenticated } from "@/lib/admin-auth";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: { absolute: "مدیریت فروشگاه | کفش تبریز" },
+  title: { absolute: "مدیریت فروشگاه | کیف و کفش تبریز" },
   robots: {
     index: false,
     follow: false,

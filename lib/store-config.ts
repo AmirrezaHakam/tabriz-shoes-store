@@ -16,11 +16,16 @@ export type StoreDay =
   | "پنجشنبه"
   | "جمعه";
 
+export type StoreShift = {
+  /** 24h "HH:mm" in Asia/Tehran. */
+  opensAt: string;
+  closesAt: string;
+};
+
 export type StoreHours = {
   day: StoreDay;
-  /** 24h "HH:mm" in Asia/Tehran. `null` means closed all day. */
-  opensAt: string | null;
-  closesAt: string | null;
+  /** One or more daily shifts. An empty array means closed all day. */
+  shifts: ReadonlyArray<StoreShift>;
 };
 
 export type MapProvider = "neshan" | "balad" | "google";
@@ -47,35 +52,96 @@ export const MAP_PROVIDERS: ReadonlyArray<{ id: MapProvider; label: string }> = 
 ];
 
 export const storeConfig = {
-  name: "کفش تبریز",
-  tagline: "کفش چرم و روزمره، از اصفهان",
+  name: "کیف و کفش تبریز",
+  tagline: "کیف و کفش چرم و روزمره، از اصفهان",
   city: "اصفهان",
   province: "اصفهان",
   country: "IR",
   currency: "IRT",
-  // TODO: replace with the real store phone number.
-  phone: "+983100000000",
-  // TODO: replace with the real inbox.
-  email: "hello@tabrizshoes.example",
+  phone: "+983134513488",
+  phoneDisplay: "۰۳۱-۳۴۵۱۳۴۸۸",
+  mobile: "+989109840919",
+  mobileDisplay: "۰۹۱۰۹۸۴۰۹۱۹",
+  whatsappUrl: "https://wa.me/989109840919",
+  telegramUrl: "https://t.me/TBSsordering",
+  telegramHandle: "@TBSsordering",
+  instagramUrl: "https://instagram.com/tabrizshoe.store",
+  instagramHandle: "@tabrizshoe.store",
   address: {
-    // TODO: replace with the exact street address.
-    line: "اصفهان، خیابان چهارباغ بالا، پلاک ۰",
-    postalCode: "", // TODO
-    district: "", // TODO
+    line: "اصفهان، خیابان کاوه، خیابان گلستان، بلوار پرستار، نبش کوچه ۶",
+    postalCode: "",
+    district: "کاوه",
   },
-  // TODO: replace with the exact shop coordinates. These currently point at
-  // the centre of Isfahan so the map links are testable end-to-end.
-  coordinates: { lat: 32.6539, lng: 51.6660 } satisfies Coordinates,
+  coordinates: { lat: 32.7145669, lng: 51.6781415 } satisfies Coordinates,
   timezone: STORE_TIMEZONE,
   workingHours: [
-    { day: "شنبه", opensAt: "10:00", closesAt: "21:00" },
-    { day: "یکشنبه", opensAt: "10:00", closesAt: "21:00" },
-    { day: "دوشنبه", opensAt: "10:00", closesAt: "21:00" },
-    { day: "سه‌شنبه", opensAt: "10:00", closesAt: "21:00" },
-    { day: "چهارشنبه", opensAt: "10:00", closesAt: "21:00" },
-    { day: "پنجشنبه", opensAt: "10:00", closesAt: "20:00" },
-    { day: "جمعه", opensAt: null, closesAt: null },
+    {
+      day: "شنبه",
+      shifts: [
+        { opensAt: "09:00", closesAt: "13:30" },
+        { opensAt: "16:30", closesAt: "22:00" },
+      ],
+    },
+    {
+      day: "یکشنبه",
+      shifts: [
+        { opensAt: "09:00", closesAt: "13:30" },
+        { opensAt: "16:30", closesAt: "22:00" },
+      ],
+    },
+    {
+      day: "دوشنبه",
+      shifts: [
+        { opensAt: "09:00", closesAt: "13:30" },
+        { opensAt: "16:30", closesAt: "22:00" },
+      ],
+    },
+    {
+      day: "سه‌شنبه",
+      shifts: [
+        { opensAt: "09:00", closesAt: "13:30" },
+        { opensAt: "16:30", closesAt: "22:00" },
+      ],
+    },
+    {
+      day: "چهارشنبه",
+      shifts: [
+        { opensAt: "09:00", closesAt: "13:30" },
+        { opensAt: "16:30", closesAt: "22:00" },
+      ],
+    },
+    {
+      day: "پنجشنبه",
+      shifts: [
+        { opensAt: "09:00", closesAt: "13:30" },
+        { opensAt: "16:30", closesAt: "22:00" },
+      ],
+    },
+    {
+      day: "جمعه",
+      shifts: [
+        { opensAt: "10:00", closesAt: "13:30" },
+        { opensAt: "16:30", closesAt: "22:00" },
+      ],
+    },
   ] satisfies StoreHours[],
+} as const;
+
+/** Shared customer-facing shipping, exchange and hold policies. */
+export const storePolicies = {
+  shipping: {
+    methods: "ارسال پستی به سراسر کشور و پیک درون‌شهری در اصفهان",
+    postal: "ارسال پستی به سراسر کشور",
+    courier: "پیک درون‌شهری در اصفهان (پس از هماهنگی)",
+    cost: "بر اساس تعرفه پست",
+    note: "هزینه ارسال پستی پس از ثبت سفارش بر اساس تعرفه پست محاسبه و با شما هماهنگ می‌شود.",
+  },
+  exchange: {
+    allowed: "امکان تعویض سایز در صورت کوچک یا بزرگ بودن وجود دارد.",
+    shippingCost: "هزینه ارسال رفت و برگشت تعویض به عهده مشتری است.",
+    noReturn: "مرجوعی و عودت وجه نداریم.",
+  },
+  inStoreHoldHours: 24,
 } as const;
 
 /** Neshan / Balad / Google Maps deep links built from the store coordinates. */
@@ -107,13 +173,18 @@ export function getMapLinks(): Array<{ id: MapProvider; label: string; href: str
   }));
 }
 
-/** Human-readable hours, e.g. "۱۰:۰۰ تا ۲۱:۰۰". */
+/** Human-readable hours, e.g. "۰۹:۰۰ تا ۱۳:۳۰ و ۱۶:۳۰ تا ۲۲:۰۰". */
 export function formatWorkingHours(hours: StoreHours): string {
-  if (!hours.opensAt || !hours.closesAt) {
+  if (hours.shifts.length === 0) {
     return "تعطیل";
   }
 
-  return `${toPersianDigits(hours.opensAt)} تا ${toPersianDigits(hours.closesAt)}`;
+  return hours.shifts
+    .map(
+      (shift) =>
+        `${toPersianDigits(shift.opensAt)} تا ${toPersianDigits(shift.closesAt)}`,
+    )
+    .join(" و ");
 }
 
 /** Current weekday + clock in the store's timezone (not the server's). */
@@ -150,13 +221,11 @@ export function getTodayHours(date: Date = new Date()): StoreHours {
 export function isStoreOpen(date: Date = new Date()): boolean {
   const { hour, minute } = getTehranTimeParts(date);
   const today = getTodayHours(date);
-
-  if (!today.opensAt || !today.closesAt) {
-    return false;
-  }
-
   const now = `${hour}:${minute}`;
-  return now >= today.opensAt && now < today.closesAt;
+
+  return today.shifts.some(
+    (shift) => now >= shift.opensAt && now < shift.closesAt,
+  );
 }
 
 export type StoreOpenStatus = {
@@ -165,6 +234,19 @@ export type StoreOpenStatus = {
   todayHoursFa: string;
   nextStatusTextFa: string;
 };
+
+function findNextOpenDay(day: StoreDay): { hours: StoreHours; offset: number } | null {
+  const todayIndex = storeConfig.workingHours.findIndex((hours) => hours.day === day);
+
+  for (let offset = 1; offset <= 7; offset += 1) {
+    const hours = storeConfig.workingHours[(todayIndex + offset) % 7];
+    if (hours.shifts.length > 0) {
+      return { hours, offset };
+    }
+  }
+
+  return null;
+}
 
 /**
  * Deterministic store status. All wall-clock reads go through Asia/Tehran so
@@ -176,45 +258,53 @@ export function getStoreOpenStatus(date: Date = new Date()): StoreOpenStatus {
   const todayHoursFa = formatWorkingHours(today);
   const clock = `${hour}:${minute}`;
 
-  if (!today.opensAt || !today.closesAt) {
+  const activeShift = today.shifts.find(
+    (shift) => clock >= shift.opensAt && clock < shift.closesAt,
+  );
+
+  if (activeShift) {
     return {
-      isOpen: false,
+      isOpen: true,
       currentDayFa: day,
       todayHoursFa,
-      nextStatusTextFa: "امروز تعطیل هستیم؛ نزدیکترین روز کاری را در جدول ساعات کاری ببینید.",
+      nextStatusTextFa: `امروز تا ساعت ${toPersianDigits(activeShift.closesAt)} باز است.`,
     };
   }
 
-  if (clock < today.opensAt) {
+  const upcomingShift = today.shifts.find((shift) => clock < shift.opensAt);
+  if (upcomingShift) {
+    const isBeforeFirstShift = clock < (today.shifts[0]?.opensAt ?? "24:00");
     return {
       isOpen: false,
       currentDayFa: day,
       todayHoursFa,
-      nextStatusTextFa: `امروز ساعت ${toPersianDigits(today.opensAt)} باز می‌شود.`,
+      nextStatusTextFa: isBeforeFirstShift
+        ? `امروز ساعت ${toPersianDigits(upcomingShift.opensAt)} باز می‌شود.`
+        : `اکنون در فاصله میان دو شیفت هستیم؛ ساعت ${toPersianDigits(upcomingShift.opensAt)} دوباره باز می‌شود.`,
     };
   }
 
-  if (clock >= today.closesAt) {
-    const todayIndex = storeConfig.workingHours.findIndex((h) => h.day === day);
-    const nextOpen = Array.from({ length: 7 }, (_, offset) =>
-      storeConfig.workingHours[(todayIndex + offset + 1) % 7],
-    ).find((h) => h.opensAt !== null && h.closesAt !== null);
+  const nextOpen = findNextOpenDay(day);
+  const nextDayLabel = nextOpen?.offset === 1 ? "فردا" : nextOpen?.hours.day;
+  const nextOpeningTime = nextOpen?.hours.shifts[0]?.opensAt;
 
+  if (!nextOpen || !nextDayLabel || !nextOpeningTime) {
     return {
       isOpen: false,
       currentDayFa: day,
       todayHoursFa,
-      nextStatusTextFa: nextOpen
-        ? `امروز بسته شد؛ ${nextOpen.day} ساعت ${formatWorkingHours(nextOpen)} باز می‌شود.`
-        : "برای اطلاع از ساعات کاری با فروشگاه تماس بگیرید.",
+      nextStatusTextFa: "برای اطلاع از ساعات کاری با فروشگاه تماس بگیرید.",
     };
   }
 
   return {
-    isOpen: true,
+    isOpen: false,
     currentDayFa: day,
     todayHoursFa,
-    nextStatusTextFa: `امروز تا ساعت ${toPersianDigits(today.closesAt)} باز است.`,
+    nextStatusTextFa:
+      today.shifts.length === 0
+        ? `امروز تعطیل هستیم؛ ${nextDayLabel} ساعت ${toPersianDigits(nextOpeningTime)} باز می‌شود.`
+        : `امروز بسته شد؛ ${nextDayLabel} ساعت ${toPersianDigits(nextOpeningTime)} باز می‌شود.`,
   };
 }
 

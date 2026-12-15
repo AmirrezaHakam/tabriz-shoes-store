@@ -50,13 +50,13 @@ export default async function HomePage() {
           {/* RTL Start (Right): 60% */}
           <div className="lg:col-span-7">
             <p className="text-xs font-medium text-sage-700">
-              کفش تبریز · عرضه حضوری در اصفهان
+              کیف و کفش تبریز · عرضه حضوری در اصفهان
             </p>
             <h1 className="mt-4 text-balance text-4xl font-extrabold leading-[1.15] tracking-tight text-ink lg:text-6xl">
               اصالت چرم تبریز، در قلب اصفهان
             </h1>
             <p className="mt-5 max-w-xl text-pretty text-[15px] leading-7 text-ink-muted">
-              کفش‌های چرم طبیعی، روزمره و مجلسی با قالب استاندارد و دوخت ماندگار؛ امکان خرید
+              کیف و کفش‌های چرم طبیعی، روزمره و مجلسی با قالب استاندارد و دوخت ماندگار؛ امکان خرید
               آنلاین با ارسال سراسری و تست حضوری سایز در شعبه اصفهان.
             </p>
 
@@ -303,13 +303,13 @@ export default async function HomePage() {
         <GrainOverlay />
         <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
           <div className="lg:col-span-6">
-            <p className="text-xs font-medium text-sage-700">شعبه مرکزی · اصفهان</p>
+            <p className="text-xs font-medium text-sage-700">شعبه کاوه · اصفهان</p>
             <h2 className="mt-2 text-2xl font-extrabold leading-snug tracking-tight text-ink sm:text-4xl">
               تست سایز و تجربه حضوری در اصفهان
             </h2>
             <p className="mt-4 max-w-lg text-[15px] leading-7 text-ink-muted">
               پیش از خرید یا پس از انتخاب مدل در وب‌سایت، می‌توانید کیفیت چرم و راحتی قالب
-              را از نزدیک در فروشگاه چهارباغ بالا بررسی کنید و سایز دقیق را پرو بزنید.
+              را از نزدیک در فروشگاه خیابان کاوه بررسی کنید و سایز دقیق را پرو بزنید.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-5">
@@ -349,8 +349,23 @@ export default async function HomePage() {
               </div>
               <div className="flex items-center justify-between gap-4 py-3.5">
                 <dt className="text-ink-muted">شماره تماس</dt>
-                <dd dir="ltr" className="font-medium tabular-nums text-ink">
-                  {toPersianDigits(storeConfig.phone)}
+                <dd className="font-medium tabular-nums text-ink">
+                  <a href={`tel:${storeConfig.phone}`} className="hover:text-sage-700">
+                    {storeConfig.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-3.5">
+                <dt className="text-ink-muted">پشتیبانی و سفارش</dt>
+                <dd className="font-medium text-ink">
+                  <a
+                    href={storeConfig.telegramUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-sage-700 underline-offset-4 hover:text-[#5E6E46] hover:underline"
+                  >
+                    تلگرام {storeConfig.telegramHandle}
+                  </a>
                 </dd>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-4 py-3.5">

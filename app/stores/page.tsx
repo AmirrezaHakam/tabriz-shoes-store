@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { ArrowLeft, Clock, MapPin, Navigation, Phone, Send } from "lucide-react";
 import { GrainOverlay } from "@/components/GrainOverlay";
 import { StoreMapLoader } from "@/components/StoreMapLoader";
 import { StoreStatus } from "@/components/StoreStatus";
@@ -11,14 +11,15 @@ import {
   getMapLinks,
   getStoreOpenStatus,
   storeConfig,
+  storePolicies,
   type StoreDay,
 } from "@/lib/store-config";
 
 export const dynamic = "force-dynamic";
 
-const PAGE_TITLE = "فروشگاه حضوری اصفهان | کفش تبریز";
+const PAGE_TITLE = "فروشگاه حضوری اصفهان | کیف و کفش تبریز";
 const PAGE_DESCRIPTION =
-  "نشانی، نقشه، تلفن و ساعات کاری فروشگاه حضوری کفش تبریز در اصفهان؛ رزرو رایگان ۲۴ ساعته برای پرو حضوری کفش.";
+  "نشانی، نقشه، تلفن، تلگرام و ساعات کاری فروشگاه حضوری کیف و کفش تبریز در اصفهان؛ رزرو رایگان ۲۴ ساعته برای پرو حضوری کفش.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -55,7 +56,9 @@ export default function StoresPage() {
     name: storeConfig.name,
     description: PAGE_DESCRIPTION,
     url: "/stores",
+    phone: storeConfig.phone,
     telephone: storeConfig.phone,
+    sameAs: [storeConfig.instagramUrl, storeConfig.telegramUrl],
     currenciesAccepted: "IRR",
     priceRange: "$$",
     address: {
@@ -74,14 +77,14 @@ export default function StoresPage() {
       longitude: storeConfig.coordinates.lng,
     },
     hasMap: buildGoogleDirectionsUrl(),
-    openingHoursSpecification: storeConfig.workingHours
-      .filter((hours) => hours.opensAt !== null && hours.closesAt !== null)
-      .map((hours) => ({
+    openingHoursSpecification: storeConfig.workingHours.flatMap((hours) =>
+      hours.shifts.map((shift) => ({
         "@type": "OpeningHoursSpecification",
         dayOfWeek: `https://schema.org/${SCHEMA_DAY[hours.day]}`,
-        opens: hours.opensAt,
-        closes: hours.closesAt,
+        opens: shift.opensAt,
+        closes: shift.closesAt,
       })),
+    ),
   };
 
   return (
@@ -121,11 +124,20 @@ export default function StoresPage() {
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
-                  href={telephone}
+                  href={storeConfig.telegramUrl}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[22px] bg-sage-700 px-6 py-2.5 text-[15px] font-semibold text-canvas transition-colors hover:bg-[#4C5A38]"
                 >
-                  <Phone className="h-4 w-4" strokeWidth={1.8} />
-                  تماس با فروشگاه
+                  <Send className="h-4 w-4" strokeWidth={1.8} />
+                  پشتیبانی و سفارش در تلگرام
+                </a>
+                <a
+                  href={telephone}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[8px] border border-sage-100 bg-canvas px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-sage-400 hover:bg-sage-50/40"
+                >
+                  <Phone className="h-4 w-4 text-sage-700" strokeWidth={1.8} />
+                  {storeConfig.phoneDisplay}
                 </a>
                 <a
                   href={directionsUrl}
@@ -147,10 +159,23 @@ export default function StoresPage() {
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-5 py-3.5">
-                  <dt className="text-ink-muted">شماره تماس</dt>
-                  <dd dir="ltr" className="font-medium tabular-nums text-ink">
+                  <dt className="text-ink-muted">تلفن ثابت</dt>
+                  <dd className="font-medium tabular-nums text-ink">
                     <a href={telephone} className="transition-colors hover:text-sage-700">
-                      {toPersianDigits(storeConfig.phone)}
+                      {storeConfig.phoneDisplay}
+                    </a>
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-5 py-3.5">
+                  <dt className="text-ink-muted">موبایل / واتساپ</dt>
+                  <dd className="font-medium tabular-nums text-ink">
+                    <a
+                      href={storeConfig.whatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="transition-colors hover:text-sage-700"
+                    >
+                      {storeConfig.mobileDisplay}
                     </a>
                   </dd>
                 </div>
@@ -292,6 +317,15 @@ export default function StoresPage() {
                   <ArrowLeft className="h-4 w-4" strokeWidth={1.8} />
                 </Link>
                 <a
+                  href={storeConfig.telegramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-sage-700"
+                >
+                  <Send className="h-4 w-4 text-sage-700" strokeWidth={1.8} />
+                  <span>پشتیبانی در تلگرام</span>
+                </a>
+                <a
                   href={telephone}
                   className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-sage-700"
                 >
@@ -301,6 +335,113 @@ export default function StoresPage() {
               </div>
             </div>
           </aside>
+        </div>
+      </section>
+
+      {/* 3. Shipping, exchange and support policies */}
+      <section className="border-t border-sage-100 bg-canvas">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium text-sage-700">ارسال، تعویض و پشتیبانی</p>
+            <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+              شفاف از لحظه سفارش تا پرو حضوری
+            </h2>
+            <p className="mt-3 text-sm leading-7 text-ink-muted">
+              روش‌های ارسال، هزینه تعویض سایز و راه‌های ارتباط با فروشگاه را از قبل بدانید.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-8 lg:grid-cols-3 lg:gap-10">
+            <article className="border-t border-sage-100 pt-5">
+              <h3 className="text-base font-bold text-ink">ارسال و تحویل</h3>
+              <p className="mt-2 text-sm leading-7 text-ink-muted">
+                {storePolicies.shipping.methods}
+              </p>
+              <dl className="mt-4 divide-y divide-sage-100 border-y border-sage-100 text-sm">
+                <div className="flex items-center justify-between gap-4 py-3">
+                  <dt className="text-ink-muted">هزینه ارسال</dt>
+                  <dd className="font-semibold text-sage-700">{storePolicies.shipping.cost}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-4 py-3">
+                  <dt className="text-ink-muted">پست</dt>
+                  <dd className="text-end font-medium text-ink">{storePolicies.shipping.postal}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-4 py-3">
+                  <dt className="text-ink-muted">پیک اصفهان</dt>
+                  <dd className="text-end font-medium text-ink">{storePolicies.shipping.courier}</dd>
+                </div>
+              </dl>
+              <p className="mt-3 text-xs leading-6 text-ink-muted">{storePolicies.shipping.note}</p>
+            </article>
+
+            <article className="relative overflow-hidden rounded-[10px] border border-sage-100 bg-sage-50 p-5 sm:p-6">
+              <GrainOverlay />
+              <div className="relative z-10">
+                <h3 className="text-base font-bold text-ink">تعویض سایز و مرجوعی</h3>
+                <ul className="mt-4 divide-y divide-sage-100 border-y border-sage-100 text-sm leading-7 text-ink-muted">
+                  <li className="py-3">
+                    <span className="font-medium text-ink">تعویض:</span>{" "}
+                    {storePolicies.exchange.allowed}
+                  </li>
+                  <li className="py-3">
+                    <span className="font-medium text-ink">هزینه رفت و برگشت:</span>{" "}
+                    {storePolicies.exchange.shippingCost}
+                  </li>
+                  <li className="py-3 font-semibold text-ink">
+                    {storePolicies.exchange.noReturn}
+                  </li>
+                </ul>
+                <p className="mt-4 text-xs leading-6 text-ink-muted">
+                  رزرو حضوری رایگان است و سایز انتخابی تا{" "}
+                  {toPersianDigits(storePolicies.inStoreHoldHours)} ساعت در شعبه اصفهان نگه داشته
+                  می‌شود.
+                </p>
+              </div>
+            </article>
+
+            <article className="border-t border-sage-100 pt-5">
+              <h3 className="text-base font-bold text-ink">ارتباط با ما</h3>
+              <p className="mt-2 text-sm leading-7 text-ink-muted">
+                برای سفارش، پیگیری یا هماهنگی تعویض، تلگرام سریع‌ترین راه ارتباط با ماست.
+              </p>
+              <div className="mt-4 flex flex-col divide-y divide-sage-100 border-y border-sage-100 text-sm">
+                <a
+                  href={storeConfig.telegramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between gap-4 py-3 font-semibold text-sage-700 transition-colors hover:text-[#5E6E46]"
+                >
+                  <span>تلگرام پشتیبانی</span>
+                  <span dir="ltr">{storeConfig.telegramHandle}</span>
+                </a>
+                <a
+                  href={storeConfig.whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between gap-4 py-3 font-medium text-ink transition-colors hover:text-sage-700"
+                >
+                  <span>واتساپ (کانال دوم)</span>
+                  <span className="tabular-nums">{storeConfig.mobileDisplay}</span>
+                </a>
+                <a
+                  href={storeConfig.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between gap-4 py-3 font-medium text-ink transition-colors hover:text-sage-700"
+                >
+                  <span>اینستاگرام</span>
+                  <span dir="ltr">{storeConfig.instagramHandle}</span>
+                </a>
+                <a
+                  href={telephone}
+                  className="flex items-center justify-between gap-4 py-3 font-medium text-ink transition-colors hover:text-sage-700"
+                >
+                  <span>تلفن ثابت</span>
+                  <span className="tabular-nums">{storeConfig.phoneDisplay}</span>
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
     </div>
