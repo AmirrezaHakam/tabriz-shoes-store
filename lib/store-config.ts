@@ -65,8 +65,8 @@ export const storeConfig = {
   whatsappUrl: "https://wa.me/989109840919",
   telegramUrl: "https://t.me/TBSsordering",
   telegramHandle: "@TBSsordering",
-  instagramUrl: "https://instagram.com/tabrizshoe.store",
-  instagramHandle: "@tabrizshoe.store",
+  instagramUrl: "https://instagram.com/Tabrizshoe_store",
+  instagramHandle: "@Tabrizshoe_store",
   address: {
     line: "اصفهان، خیابان کاوه، خیابان گلستان، بلوار پرستار، نبش کوچه ۶",
     postalCode: "",
