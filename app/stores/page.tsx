@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Clock, MapPin, Navigation, Phone, Send } from "lucide-react";
+import {
+  InstagramIcon,
+  TelegramIcon,
+  WhatsAppIcon,
+} from "@/components/BrandIcons";
 import { GrainOverlay } from "@/components/GrainOverlay";
 import { StoreMapLoader } from "@/components/StoreMapLoader";
 import { StoreStatus } from "@/components/StoreStatus";
@@ -409,34 +414,54 @@ export default function StoresPage() {
                   href={storeConfig.telegramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between gap-4 py-3 font-semibold text-sage-700 transition-colors hover:text-[#5E6E46]"
+                  className="group flex items-center justify-between gap-4 py-3 font-semibold text-sage-700 transition-colors hover:text-[#5E6E46]"
                 >
-                  <span>تلگرام پشتیبانی</span>
+                  <span className="inline-flex items-center gap-2.5">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-tile bg-sage-50 text-sage-700 transition-colors group-hover:bg-sage-100">
+                      <TelegramIcon className="h-4 w-4" />
+                    </span>
+                    <span>تلگرام پشتیبانی</span>
+                  </span>
                   <span dir="ltr">{storeConfig.telegramHandle}</span>
                 </a>
                 <a
                   href={storeConfig.whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between gap-4 py-3 font-medium text-ink transition-colors hover:text-sage-700"
+                  className="group flex items-center justify-between gap-4 py-3 font-medium text-ink transition-colors hover:text-sage-700"
                 >
-                  <span>واتساپ (کانال دوم)</span>
+                  <span className="inline-flex items-center gap-2.5">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-tile bg-sage-50 text-sage-700 transition-colors group-hover:bg-sage-100">
+                      <WhatsAppIcon className="h-4 w-4" />
+                    </span>
+                    <span>واتساپ (کانال دوم)</span>
+                  </span>
                   <span className="tabular-nums">{storeConfig.mobileDisplay}</span>
                 </a>
                 <a
                   href={storeConfig.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between gap-4 py-3 font-medium text-ink transition-colors hover:text-sage-700"
+                  className="group flex items-center justify-between gap-4 py-3 font-medium text-ink transition-colors hover:text-sage-700"
                 >
-                  <span>اینستاگرام</span>
+                  <span className="inline-flex items-center gap-2.5">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-tile bg-sage-50 text-sage-700 transition-colors group-hover:bg-sage-100">
+                      <InstagramIcon className="h-4 w-4" />
+                    </span>
+                    <span>اینستاگرام</span>
+                  </span>
                   <span dir="ltr">{storeConfig.instagramHandle}</span>
                 </a>
                 <a
                   href={telephone}
-                  className="flex items-center justify-between gap-4 py-3 font-medium text-ink transition-colors hover:text-sage-700"
+                  className="group flex items-center justify-between gap-4 py-3 font-medium text-ink transition-colors hover:text-sage-700"
                 >
-                  <span>تلفن ثابت</span>
+                  <span className="inline-flex items-center gap-2.5">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-tile bg-sage-50 text-sage-700 transition-colors group-hover:bg-sage-100">
+                      <Phone className="h-4 w-4" strokeWidth={1.8} />
+                    </span>
+                    <span>تلفن ثابت</span>
+                  </span>
                   <span className="tabular-nums">{storeConfig.phoneDisplay}</span>
                 </a>
               </div>
