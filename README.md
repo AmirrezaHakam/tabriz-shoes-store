@@ -1,18 +1,27 @@
 # کفش تبریز — Tabriz Shoes Storefront
 
-An omnichannel Persian (RTL) footwear storefront and physical showroom companion for **کفش تبریز**, a footwear shop in Isfahan, Iran. Built with an editorial Sage design system, atomic inventory management, Persian synonym search, interactive physical store discovery, and an integrated operations dashboard.
+[![Next.js](https://img.shields.io/badge/Next.js-16.4-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Prisma](https://img.shields.io/badge/Prisma-6.19-2D3748?logo=prisma&logoColor=white)](https://www.prisma.io/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+
+An omnichannel Persian (RTL) footwear storefront and physical showroom companion for **کفش تبریز** (Isfahan, Iran), built with Next.js App Router, Prisma + dual-mode SQLite/Turso, Persian synonym search, Leaflet store maps, and an HMAC-authenticated operations dashboard.
 
 ---
 
-## Overview
+## Key Features
 
 - **Omnichannel Experience:** Online ordering with nationwide shipping (`ارسال پستی`) alongside free 24-hour in-store try-on holds (`رزرو برای پرو حضوری`) at the Isfahan showroom.
 - **Editorial RTL Craft:** `dir="rtl"`, `lang="fa"`, `Vazirmatn` typography, CSS logical properties (`ps-*`/`pe-*`/`ms-*`/`me-*`), Persian digit and Toman currency formatting (`tabular-nums`), and tactile SVG paper grain (`feTurbulence`) over flat Sage tonal bands (`#FAFBF8` / `#E9F5DB` / `#5E6E46`).
-- **Offline-Resilient Stack:** Ships with 24 seeded products, 57 colorways, 410 size/colorway variants, and deterministic inline SVG studio illustrations (`StudioShoe`) that automatically switch to `next/image` once real product photography is supplied.
+- **Offline-Resilient Seeded Catalog:** Ships with 24 seeded products, 57 colorways, 410 size/colorway variants, and deterministic inline SVG studio illustrations (`StudioShoe`) that automatically switch to `next/image` once real product photography is supplied.
+- **Atomic Inventory Locking:** Transactional stock validation and decrement for both online orders and in-store reservations.
+- **Persian Synonym Search:** Meilisearch-first search with automatic Prisma SQLite/Turso fallback and bidirectional Persian/Arabic normalization.
+- **Operations Dashboard:** Cookie-authenticated `/admin` panel for reservations, orders, and inline warehouse/store variant stock editing.
 
 ---
 
-## Architecture & Key Decisions
+## Tech Stack & Architecture
 
 | Area | Implementation |
 | --- | --- |
@@ -37,25 +46,30 @@ An omnichannel Persian (RTL) footwear storefront and physical showroom companion
 
 ---
 
-## Local Setup
+## Prerequisites
 
-1. **Install dependencies** (also runs `prisma generate` via `postinstall`):
+- **Node.js 20+** and **npm**
+- *(Optional)* **Docker** if running Meilisearch locally
+- *(Optional)* **Turso CLI** for remote libSQL production deployment
+
+---
+
+## Installation & Quick Start
+
+1. **Clone & install dependencies** (also runs `prisma generate` via `postinstall`):
 
    ```bash
+   git clone https://github.com/AmirrezaHakam/tabriz-shoes-store.git
+   cd tabriz-shoes-store
    npm install
    ```
 
 2. **Configure environment variables:**
 
-   Copy `.env.example` to `.env` and adjust credentials if needed:
+   Copy `.env.example` to `.env` and adjust values if needed:
 
    ```bash
-   DATABASE_URL="file:./dev.db"
-   MEILISEARCH_HOST="http://127.0.0.1:7700"
-   MEILISEARCH_API_KEY=""
-   NEXT_PUBLIC_SITE_URL="http://localhost:3000"
-   ADMIN_PASSWORD="tabriz-admin-dev"
-   ADMIN_SESSION_SECRET="tabriz-admin-dev-session-secret-change-me"
+   cp .env.example .env
    ```
 
 3. **Initialize SQLite schema & seed catalog:**
@@ -80,7 +94,24 @@ An omnichannel Persian (RTL) footwear storefront and physical showroom companion
    npm run dev
    ```
 
-   Open `http://localhost:3000` for the storefront and `http://localhost:3000/admin` for the admin dashboard (default password in `.env.example`: `tabriz-admin-dev`).
+   Open `http://localhost:3000` for the storefront and `http://localhost:3000/admin` for the admin dashboard (default local password in `.env.example`: `tabriz-admin-dev`).
+
+---
+
+## Configuration & Environment Variables
+
+| Variable | Required | Description | Default / Example |
+| :--- | :--- | :--- | :--- |
+| `DATABASE_URL` | Local | SQLite connection URL for local development | `file:./dev.db` |
+| `TURSO_DATABASE_URL` | Prod | Turso libSQL database URL (leave empty for local SQLite) | `libsql://...` |
+| `TURSO_AUTH_TOKEN` | Prod | Turso authentication token | — |
+| `MEILISEARCH_HOST` | Optional | Meilisearch endpoint (falls back to Prisma if unset) | `http://127.0.0.1:7700` |
+| `MEILISEARCH_API_KEY` | Optional | Meilisearch API key | — |
+| `NEXT_PUBLIC_SITE_URL` | Yes | Canonical site origin for metadata and sitemap | `http://localhost:3000` |
+| `ADMIN_PASSWORD` | Yes | Admin panel login password | `tabriz-admin-dev` |
+| `ADMIN_SESSION_SECRET` | Yes | Secret used to sign HMAC admin session cookies | Change in production |
+
+See [.env.example](.env.example) for the full template.
 
 ---
 
@@ -88,8 +119,8 @@ An omnichannel Persian (RTL) footwear storefront and physical showroom companion
 
 The same Prisma schema runs in two modes:
 
-- **Local / offline:** leave `TURSO_DATABASE_URL` empty. Prisma uses `DATABASE_URL="file:./dev.db"` exactly as before.
-- **Production:** set `TURSO_DATABASE_URL` (and `TURSO_AUTH_TOKEN`). `lib/prisma.ts` switches to `@prisma/adapter-libsql` automatically.
+- **Local / offline:** leave `TURSO_DATABASE_URL` empty. Prisma uses `DATABASE_URL="file:./dev.db"`.
+- **Production:** set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. `lib/prisma.ts` switches to `@prisma/adapter-libsql` automatically.
 
 1. **Create the Turso database and token:**
 
@@ -111,16 +142,7 @@ The same Prisma schema runs in two modes:
    TURSO_DATABASE_URL="libsql://..." TURSO_AUTH_TOKEN="..." npm run db:seed
    ```
 
-4. **Set Vercel environment variables:**
-
-   - `TURSO_DATABASE_URL`
-   - `TURSO_AUTH_TOKEN`
-   - `ADMIN_PASSWORD`
-   - `ADMIN_SESSION_SECRET`
-   - `NEXT_PUBLIC_SITE_URL` (e.g. `https://tabriz-shoes.vercel.app`)
-   - Optional: `MEILISEARCH_HOST`, `MEILISEARCH_API_KEY`
-
-5. **Deploy.** The build runs `prisma generate && next build`.
+4. **Configure Vercel environment variables** (`TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL`, and optional `MEILISEARCH_*`) and deploy (`npm run build` runs `prisma generate && next build`).
 
 > In production, if `MEILISEARCH_HOST` is unset, Meilisearch calls are skipped entirely and search falls back to Prisma with Persian synonym expansion. Admin authentication refuses to create or verify sessions when `ADMIN_PASSWORD` / `ADMIN_SESSION_SECRET` are missing.
 
@@ -133,7 +155,6 @@ The same Prisma schema runs in two modes:
 2. **Update Storefront & Map Metadata:**
    Edit `lib/store-config.ts` to replace the placeholder Isfahan street address, phone number, email, `coordinates` (`lat`, `lng`), and `workingHours`.
 3. **Reseed & Re-index:**
-   Run the database seed and search sync scripts so SQLite and Meilisearch reflect your real inventory:
 
    ```bash
    npm run db:seed
@@ -148,3 +169,33 @@ The same Prisma schema runs in two modes:
 npm run lint
 npm run build
 ```
+
+---
+
+## Project Structure
+
+```text
+.
+├── app/                # Next.js App Router pages, layouts & API routes
+├── components/         # UI components, modals, cart drawer & Leaflet map
+├── data/               # Seed catalog dataset
+├── docs/               # Design rules and documentation
+├── lib/                # Prisma client, search, Zustand cart store & admin auth
+├── prisma/             # Prisma schema, migrations & seed script
+├── scripts/            # Turso migration push & Meilisearch sync scripts
+├── .env.example        # Environment variable template
+├── next.config.ts      # Next.js configuration
+└── package.json        # Dependencies and npm scripts
+```
+
+---
+
+## Contributing & Security
+
+- Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+- To report a security vulnerability, see [SECURITY.md](SECURITY.md).
+- Notable changes are tracked in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+No license file is currently present in this repository. All rights reserved by the repository owner unless otherwise specified.
