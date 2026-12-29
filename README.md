@@ -1,150 +1,187 @@
-# کفش تبریز — Tabriz Shoes Storefront
+<div align="center">
 
-An omnichannel Persian (RTL) footwear storefront and physical showroom companion for **کفش تبریز**, a footwear shop in Isfahan, Iran. Built with an editorial Sage design system, atomic inventory management, Persian synonym search, interactive physical store discovery, and an integrated operations dashboard.
+<img src="docs/media/logo.png" alt="Tabriz Shoes Store logo" width="100" />
+
+# Tabriz Shoes Store
+
+An omnichannel Persian (RTL) footwear and leather-goods storefront and showroom companion for کیف و کفش تبریز in Isfahan.
+
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![License](https://img.shields.io/badge/License-MIT-5E6E46)](LICENSE)
+
+[Overview](#overview) · [Screenshots](#screenshots) · [Features](#features) · [Architecture](#architecture) · [Setup](#setup) · [Roadmap](#roadmap)
+
+</div>
 
 ---
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/media/screen-desktop.png" alt="Tabriz Shoes Store homepage on desktop with Persian RTL hero, product card, and category navigation" width="100%" />
+      <br />
+      <sub><b>Homepage — Desktop</b> · 1440×900</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/media/screen-product.png" alt="Product detail page for TB-101 with colorway swatches, EU size grid, and studio illustration" width="100%" />
+      <br />
+      <sub><b>Product Detail View</b> · 1440×900</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="docs/media/screen-mobile.png" alt="Tabriz Shoes Store homepage on a 390 pixel mobile viewport with RTL layout and hero call to action" width="280" />
+      <br />
+      <sub><b>Homepage — Mobile</b> · 390×844</sub>
+    </td>
+  </tr>
+</table>
 
 ## Overview
 
-- **Omnichannel Experience:** Online ordering with nationwide shipping (`ارسال پستی`) alongside free 24-hour in-store try-on holds (`رزرو برای پرو حضوری`) at the Isfahan showroom.
-- **Editorial RTL Craft:** `dir="rtl"`, `lang="fa"`, `Vazirmatn` typography, CSS logical properties (`ps-*`/`pe-*`/`ms-*`/`me-*`), Persian digit and Toman currency formatting (`tabular-nums`), and tactile SVG paper grain (`feTurbulence`) over flat Sage tonal bands (`#FAFBF8` / `#E9F5DB` / `#5E6E46`).
-- **Offline-Resilient Stack:** Ships with 24 seeded products, 57 colorways, 410 size/colorway variants, and deterministic inline SVG studio illustrations (`StudioShoe`) that automatically switch to `next/image` once real product photography is supplied.
+Tabriz Shoes Store is a Next.js App Router application built for a Persian-speaking audience (`dir="rtl"`, `lang="fa"`, Vazirmatn typography). It pairs an editorial storefront with in-store try-on reservations and an operations dashboard for a physical showroom in Isfahan.
 
----
+## Features
 
-## Architecture & Key Decisions
+- **Persian RTL storefront** — right-to-left layouts, Vazirmatn typography, Persian digits, and Toman currency formatting.
+- **Product catalog** — homepage, faceted `/shop` catalog, and `/product/[slug]` detail pages with colorways, EU size grids, and deterministic inline studio illustrations.
+- **Cart and checkout** — persisted cart with a drawer, plus a two-column checkout supporting postal shipping, Isfahan courier, or in-store pickup.
+- **In-store try-on reservations** — 24-hour hold requests with selectable visit days, backed by atomic stock validation in the database.
+- **Showroom discovery** — `/stores` page with showroom details, Asia/Tehran split-shift opening status, policies, and an interactive Leaflet map with map-provider deep links.
+- **Search with Persian synonyms** — Meilisearch-first product search with a Prisma/SQLite fallback and bidirectional Persian synonym expansion.
+- **Operations dashboard** — password-protected `/admin` panel for reservations, orders, and inline variant stock editing.
+- **SEO and design foundations** — Schema.org JSON-LD, `sitemap.ts`, `robots.ts`, and an isolated `/styleguide` token workbench.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Client["Browser (fa-IR, RTL)"] --> App["Next.js App Router"]
+  App --> UI["Pages, Components & Zustand Cart"]
+  App --> API["Route Handlers (/api/*)"]
+  API --> Search["Meilisearch (optional)"]
+  API -. fallback .-> Prisma["Prisma Client"]
+  Search -. fallback .-> Prisma
+  Prisma --> Local["SQLite (local dev)"]
+  Prisma --> Turso["Turso / libSQL (production)"]
+```
 
 | Area | Implementation |
 | --- | --- |
-| **Framework & UI** | Next.js `16.4.6` (App Router, Turbopack), React `19.3`, strict TypeScript, Tailwind CSS `4.3` (`@theme` tokens in `app/globals.css`), `motion/react` damped springs (`stiffness: 380, damping: 32`). |
-| **Database & Atomic Locking** | Prisma `6.19` with a dual-mode singleton: local SQLite (`prisma/dev.db`) when `TURSO_DATABASE_URL` is unset, and the `@prisma/adapter-libsql` driver against Turso in production. `POST /api/orders` and `POST /api/reservations` execute inside `prisma.$transaction` to validate and decrement `Variant.stockQty` / `Variant.storeStockQty` atomically and keep `Product.inStock` synchronized. |
-| **Search & Persian Synonyms** | Meilisearch-first (`lib/meilisearch.ts`) with seamless Prisma SQLite fallback (`lib/product-search.ts`). Both paths normalize Persian/Arabic characters and expand bidirectional synonyms (`صندل ↔ سندل`, `کتونی ↔ کتانی / اسنیکرز`, `اسپورت ↔ اسپرت / ورزشی`, `بوت ↔ نیم‌بوت / چکمه`, `بچگانه ↔ بچه‌گانه / کودک`). |
-| **Interactive Isfahan Map** | SSR-safe Leaflet integration (`components/StoreMapLoader.tsx` using `next/dynamic(..., { ssr: false })` + imperative `components/StoreMap.tsx`) with scoped `.leaflet-tile-pane` muted-sage CSS filtering and an unfiltered `#5E6E46` pin, plus deep links for نشان، بلد، and Google Maps (`lib/store-config.ts`). |
-| **Hydration-Safe Cart** | Persisted Zustand store (`lib/cart-store.ts`) using `skipHydration: true` with `useSyncExternalStore` + `useEffect` rehydration in `useCartHydration()` to prevent SSR/client mismatches on the header badge and `CartDrawer`. |
-| **SEO & Operations** | Schema.org `JSON-LD` (`Product` / `Offer` on `/product/[slug]`, `ShoeStore` on `/stores`), dynamic `app/sitemap.ts` and `app/robots.ts`, and HMAC cookie-authenticated `/admin` panel (`lib/admin-auth.ts`, `/api/admin/*`). |
+| Framework | Next.js `16.4.6` App Router (Turbopack), React `19.3`, strict TypeScript |
+| Styling | Tailwind CSS `4.3` with `@theme` tokens and `motion/react` transitions |
+| Data | Prisma `6.19` with SQLite locally and `@prisma/adapter-libsql` for Turso in production |
+| Search | Meilisearch client with Prisma fallback and Persian synonym normalization |
+| Auth | HMAC cookie-based admin sessions via server-side environment variables |
 
----
+### Project Structure
 
-## Routes
+```text
+.
+├── app/                 # App Router pages, layouts, Route Handlers, sitemap/robots
+├── components/          # Storefront, cart, map, and admin UI components
+├── data/                # Seed catalog (catalog.json)
+├── docs/                # Design rules and README media assets
+├── lib/                 # Prisma, search, cart store, admin auth, store config
+├── prisma/              # Schema, migrations, and seed script
+├── scripts/             # Turso push, search sync, and demo recorder helpers
+├── .env.example         # Environment variable template
+├── next.config.ts       # Next.js configuration
+└── package.json         # Scripts and dependencies
+```
 
-- `/` — Editorial homepage (60/40 hero with interactive colorway selector, asymmetric category bento, curated `layoutId` audience strip, Isfahan showroom band)
-- `/shop` — URL-synced faceted catalog with audience-aware EU size grids (`40–45`, `36–41`, `26–35`), live facet counts, and mobile filter drawer
-- `/product/[slug]` — 35/65 gallery & buy-box split, dual-angle crossfade, `SizeGuideModal`, `ReserveModal`, and related products
-- `/checkout` — Two-column editorial checkout with delivery/pickup toggle and tracking-code receipt
-- `/stores` — Isfahan showroom details, live `Asia/Tehran` open/closed status, weekly hours, and Leaflet map
-- `/admin` — Password-protected operations dashboard (reservations, orders, inline warehouse & in-store variant stock editor)
-- `/styleguide` — Isolated Phase 1 design-token and component verification workbench
+## Setup
 
----
+### Prerequisites
 
-## Local Setup
+- Node.js 20 or newer
+- npm (bundled with Node.js)
+- Optional: a Meilisearch instance and/or a Turso database for production-like behavior
 
-1. **Install dependencies** (also runs `prisma generate` via `postinstall`):
+### Local Setup
+
+1. Install dependencies (runs `prisma generate` via `postinstall`):
 
    ```bash
    npm install
    ```
 
-2. **Configure environment variables:**
+2. Copy `.env.example` to `.env` and fill in local placeholder values. Never commit `.env` or `.env.local`.
 
-   Copy `.env.example` to `.env` and adjust credentials if needed:
-
-   ```bash
-   DATABASE_URL="file:./dev.db"
-   MEILISEARCH_HOST="http://127.0.0.1:7700"
-   MEILISEARCH_API_KEY=""
-   NEXT_PUBLIC_SITE_URL="http://localhost:3000"
-   ADMIN_PASSWORD="tabriz-admin-dev"
-   ADMIN_SESSION_SECRET="tabriz-admin-dev-session-secret-change-me"
-   ```
-
-3. **Initialize SQLite schema & seed catalog:**
+3. Initialize the SQLite schema and seed the catalog:
 
    ```bash
    npx prisma migrate dev --name init
    npm run db:seed
    ```
 
-4. **(Optional) Start & sync Meilisearch:**
-
-   ```bash
-   docker run --rm -p 7700:7700 getmeili/meilisearch:latest
-   npm run search:sync
-   ```
-
-   *(If Meilisearch is not running, search and `/api/products` seamlessly fall back to Prisma SQLite with identical Persian synonym expansion.)*
-
-5. **Run the development server:**
+4. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-   Open `http://localhost:3000` for the storefront and `http://localhost:3000/admin` for the admin dashboard (default password in `.env.example`: `tabriz-admin-dev`).
+   Open `http://localhost:3000` for the storefront.
 
----
+### Environment Variables
 
-## Deployment (Vercel + Turso)
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Local SQLite connection string |
+| `NEXT_PUBLIC_SITE_URL` | Public site origin used for metadata and links |
+| `ADMIN_PASSWORD` | Admin dashboard login credential |
+| `ADMIN_SESSION_SECRET` | Signing secret for admin session cookies |
+| `TURSO_DATABASE_URL` | Remote libSQL database URL (production) |
+| `TURSO_AUTH_TOKEN` | Remote libSQL auth token (production) |
+| `MEILISEARCH_HOST` | Meilisearch base URL (optional) |
+| `MEILISEARCH_API_KEY` | Meilisearch access key (optional) |
 
-The same Prisma schema runs in two modes:
-
-- **Local / offline:** leave `TURSO_DATABASE_URL` empty. Prisma uses `DATABASE_URL="file:./dev.db"` exactly as before.
-- **Production:** set `TURSO_DATABASE_URL` (and `TURSO_AUTH_TOKEN`). `lib/prisma.ts` switches to `@prisma/adapter-libsql` automatically.
-
-1. **Create the Turso database and token:**
-
-   ```bash
-   turso db create tabriz-shoes
-   turso db show tabriz-shoes --url
-   turso db tokens create tabriz-shoes
-   ```
-
-2. **Apply Prisma migrations to Turso** (tracked in `_turso_migrations`, safe to re-run):
-
-   ```bash
-   TURSO_DATABASE_URL="libsql://..." TURSO_AUTH_TOKEN="..." npm run turso:push
-   ```
-
-3. **Optionally seed the remote catalog:**
-
-   ```bash
-   TURSO_DATABASE_URL="libsql://..." TURSO_AUTH_TOKEN="..." npm run db:seed
-   ```
-
-4. **Set Vercel environment variables:**
-
-   - `TURSO_DATABASE_URL`
-   - `TURSO_AUTH_TOKEN`
-   - `ADMIN_PASSWORD`
-   - `ADMIN_SESSION_SECRET`
-   - `NEXT_PUBLIC_SITE_URL` (e.g. `https://tabriz-shoes.vercel.app`)
-   - Optional: `MEILISEARCH_HOST`, `MEILISEARCH_API_KEY`
-
-5. **Deploy.** The build runs `prisma generate && next build`.
-
-> In production, if `MEILISEARCH_HOST` is unset, Meilisearch calls are skipped entirely and search falls back to Prisma with Persian synonym expansion. Admin authentication refuses to create or verify sessions when `ADMIN_PASSWORD` / `ADMIN_SESSION_SECRET` are missing.
-
----
-
-## Swapping Placeholder Data for Real Inventory
-
-1. **Replace Catalog & Product Photography:**
-   Drop real `.webp` or `.jpg` product photos into `public/images/products/` (e.g. `tb-101-black-side.webp`, `tb-101-black-top.webp`), then update `data/catalog.json` with your real SKUs, Toman prices (`priceIrt`), sizes, and image URLs (`/images/products/...` instead of `placeholder://<shape>/<side|top>`). `ProductImage` automatically renders `next/image` for non-placeholder paths.
-2. **Update Storefront & Map Metadata:**
-   Edit `lib/store-config.ts` to replace the placeholder Isfahan street address, phone number, email, `coordinates` (`lat`, `lng`), and `workingHours`.
-3. **Reseed & Re-index:**
-   Run the database seed and search sync scripts so SQLite and Meilisearch reflect your real inventory:
-
-   ```bash
-   npm run db:seed
-   npm run search:sync
-   ```
-
----
-
-## Quality Checks
+### Verification
 
 ```bash
 npm run lint
 npm run build
 ```
+
+Optional production/database helpers from `package.json`:
+
+```bash
+npm run db:generate
+npm run search:sync
+npm run turso:push
+npm run start
+```
+
+## Roadmap
+
+See [CHANGELOG.md](CHANGELOG.md) for released and upcoming changes.
+
+- [ ] Replace placeholder studio illustrations with real product photography via `data/catalog.json`
+- [ ] Populate verified production store metadata and inventory
+- [ ] Add automated test coverage and CI checks
+- [ ] Document production rollout and rollback checklist
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
+
+## Security
+
+Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Never commit environment files, payment keys, or customer data.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+## Author
+
+**Amirreza Hakam** — [@AmirrezaHakam](https://github.com/AmirrezaHakam)

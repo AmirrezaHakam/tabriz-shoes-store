@@ -41,6 +41,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# demo recordings (scripts/record-client-demo.ts)
+/demos/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

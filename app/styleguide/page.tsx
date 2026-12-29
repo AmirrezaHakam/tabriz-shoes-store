@@ -41,7 +41,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "داشبورد تأیید فاز ۱",
-  description: "بررسی توکن‌های طراحی، لایه داده و تصویرسازی آفلاین کفش تبریز.",
+  description: "بررسی توکن‌های طراحی، لایه داده و تصویرسازی آفلاین کیف و کفش تبریز.",
 };
 
 const DESIGN_TOKENS: Array<{
@@ -224,7 +224,7 @@ export default async function StyleguidePage() {
             </span>
             <div>
               <p className="text-[10px] font-medium tracking-[0.28em] text-sage-700">
-                KAFSH-E TABRIZ · STYLEGUIDE
+                KIF VA KAFSH-E TABRIZ · STYLEGUIDE
               </p>
               <h1 className="mt-0.5 text-base font-bold sm:text-lg">کارگاه توکن‌ها و کامپوننت‌ها</h1>
             </div>
@@ -420,7 +420,7 @@ export default async function StyleguidePage() {
                 </span>
               </div>
               <p className="mt-4 text-balance text-2xl font-black leading-relaxed">
-                کفش تبریز، از اصفهان
+                کیف و کفش تبریز، از اصفهان
               </p>
               <p className="mt-1 text-sm font-medium text-ink-muted">
                 کفش چرم طبیعی برای روزهای طولانی
@@ -671,7 +671,7 @@ export default async function StyleguidePage() {
 
       <div className="border-t border-sage-100/80">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-[11px] text-ink-muted sm:px-6 lg:px-8">
-          <p>کفش تبریز — اصفهان · کارگاه سیستم طراحی</p>
+          <p>کیف و کفش تبریز — اصفهان · کارگاه سیستم طراحی</p>
           <p className="font-mono" dir="ltr">
             Next.js 16 · Prisma 6 · SQLite · Tailwind 4 · Meilisearch
           </p>

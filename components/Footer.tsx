@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { toPersianDigits } from "@/lib/format";
+import { InstagramIcon, TelegramIcon, WhatsAppIcon } from "@/components/BrandIcons";
 import {
   formatWorkingHours,
   getMapLinks,
@@ -39,8 +39,8 @@ export function Footer() {
           <div className="md:pe-8">
             <p className="text-lg font-extrabold text-ink">{storeConfig.name}</p>
             <p className="mt-2 max-w-xs text-sm leading-6 text-ink-muted">
-              منتخب کفش‌های چرم طبیعی تبریز و مدل‌های روزمره با عرضه حضوری در اصفهان و ارسال
-              سراسری.
+              منتخب کیف و کفش‌های چرم طبیعی تبریز و مدل‌های روزمره با عرضه حضوری در اصفهان و
+              ارسال سراسری.
             </p>
             <ul className="mt-6 grid grid-cols-2 gap-y-2.5 text-sm">
               {CATEGORY_LINKS.map((item) => (
@@ -75,9 +75,24 @@ export function Footer() {
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 py-2.5">
-                <dt className="text-ink-muted">تلفن</dt>
-                <dd dir="ltr" className="tabular-nums text-ink">
-                  {toPersianDigits(storeConfig.phone)}
+                <dt className="text-ink-muted">تلفن ثابت</dt>
+                <dd className="tabular-nums text-ink">
+                  <a href={`tel:${storeConfig.phone}`} className="hover:text-sage-700">
+                    {storeConfig.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-2.5">
+                <dt className="text-ink-muted">موبایل / واتساپ</dt>
+                <dd className="tabular-nums text-ink">
+                  <a
+                    href={storeConfig.whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-sage-700"
+                  >
+                    {storeConfig.mobileDisplay}
+                  </a>
                 </dd>
               </div>
             </dl>
@@ -122,28 +137,60 @@ export function Footer() {
 
             <div className="mt-6 border-t border-sage-100 pt-4">
               <p className="text-xs text-ink-muted">ارتباط و شبکه‌های اجتماعی</p>
-              <div className="mt-2.5 flex flex-wrap items-center gap-5 text-xs font-medium text-ink">
+              <div className="mt-3 grid gap-2">
                 <a
-                  href={`mailto:${storeConfig.email}`}
-                  className="transition-colors hover:text-sage-700"
-                >
-                  ایمیل پشتیبانی
-                </a>
-                <a
-                  href="https://instagram.com"
+                  href={storeConfig.telegramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="transition-colors hover:text-sage-700"
+                  className="group flex items-center gap-3 rounded-tile border border-sage-100 bg-canvas px-3 py-2.5 transition-colors hover:border-sage-400 hover:bg-sage-50/50"
                 >
-                  اینستاگرام
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-tile bg-sage-50 text-sage-700 transition-colors group-hover:bg-sage-100">
+                    <TelegramIcon className="h-4 w-4" />
+                  </span>
+                  <span className="flex min-w-0 flex-1 items-center justify-between gap-3">
+                    <span className="text-xs font-semibold text-ink">تلگرام</span>
+                    <span
+                      dir="ltr"
+                      className="truncate text-xs font-medium text-sage-700"
+                    >
+                      {storeConfig.telegramHandle}
+                    </span>
+                  </span>
                 </a>
                 <a
-                  href="https://t.me"
+                  href={storeConfig.whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="transition-colors hover:text-sage-700"
+                  className="group flex items-center gap-3 rounded-tile border border-sage-100 bg-canvas px-3 py-2.5 transition-colors hover:border-sage-400 hover:bg-sage-50/50"
                 >
-                  تلگرام
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-tile bg-sage-50 text-sage-700 transition-colors group-hover:bg-sage-100">
+                    <WhatsAppIcon className="h-4 w-4" />
+                  </span>
+                  <span className="flex min-w-0 flex-1 items-center justify-between gap-3">
+                    <span className="text-xs font-medium text-ink">واتساپ</span>
+                    <span className="truncate text-xs tabular-nums text-ink-muted transition-colors group-hover:text-sage-700">
+                      {storeConfig.mobileDisplay}
+                    </span>
+                  </span>
+                </a>
+                <a
+                  href={storeConfig.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center gap-3 rounded-tile border border-sage-100 bg-canvas px-3 py-2.5 transition-colors hover:border-sage-400 hover:bg-sage-50/50"
+                >
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-tile bg-sage-50 text-sage-700 transition-colors group-hover:bg-sage-100">
+                    <InstagramIcon className="h-4 w-4" />
+                  </span>
+                  <span className="flex min-w-0 flex-1 items-center justify-between gap-3">
+                    <span className="text-xs font-medium text-ink">اینستاگرام</span>
+                    <span
+                      dir="ltr"
+                      className="truncate text-xs text-ink-muted transition-colors group-hover:text-sage-700"
+                    >
+                      {storeConfig.instagramHandle}
+                    </span>
+                  </span>
                 </a>
               </div>
             </div>
@@ -151,7 +198,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-sage-100 pt-6 text-xs text-ink-muted">
-          <p>کفش تبریز — اصالت چرم تبریز در اصفهان</p>
+          <p>{storeConfig.name} — کیف و کفش چرم در اصفهان</p>
           <p>ارسال سراسری · امکان تست سایز حضوری در شعبه اصفهان</p>
         </div>
       </div>

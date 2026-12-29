@@ -1,5 +1,5 @@
 /**
- * Persian number & currency formatting for the کفش تبریز storefront.
+ * Persian number & currency formatting for the کیف و کفش تبریز storefront.
  * UI code should always go through these helpers so digits stay consistent.
  */
 

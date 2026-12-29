@@ -97,7 +97,7 @@ async function seed(prisma: PrismaClient): Promise<void> {
     prisma.variant.count(),
   ]);
 
-  console.log("✓ Seed complete — کفش تبریز placeholder catalog");
+  console.log("✓ Seed complete — کیف و کفش تبریز placeholder catalog");
   console.log(`  Products:  ${products}`);
   console.log(`  Colorways: ${colorways}`);
   console.log(`  Variants:  ${variants}`);

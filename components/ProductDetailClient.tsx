@@ -12,6 +12,7 @@ import { ReserveModal } from "@/components/ReserveModal";
 import { SizeGuideModal } from "@/components/SizeGuideModal";
 import { useCartStore, type CartItem } from "@/lib/cart-store";
 import { formatIrt, formatPercent, toPersianDigits } from "@/lib/format";
+import { storeConfig, storePolicies } from "@/lib/store-config";
 import type { ProductHitDTO } from "@/lib/product-search";
 
 export type ProductDetailDTO = {
@@ -435,6 +436,11 @@ export function ProductDetailClient({ product, relatedProducts = [] }: Props) {
                 رزرو برای پرو حضوری
               </button>
             </div>
+            <p className="text-xs leading-6 text-ink-muted">
+              ارسال پستی به سراسر کشور یا پیک درون‌شهری اصفهان · هزینه ارسال{" "}
+              {storePolicies.shipping.cost} · رزرو حضوری رایگان با{" "}
+              {toPersianDigits(storePolicies.inStoreHoldHours)} ساعت نگه‌داری.
+            </p>
           </div>
 
           {/* Hairline-Separated In-Store Availability Row */}
@@ -474,6 +480,41 @@ export function ProductDetailClient({ product, relatedProducts = [] }: Props) {
                   <dd className="font-medium text-ink">{product.category}</dd>
                 </div>
               </dl>
+
+              <div className="mt-5 border-t border-sage-100 pt-4">
+                <h3 className="text-sm font-semibold text-ink">ارسال، تعویض و مرجوعی</h3>
+                <dl className="mt-2 divide-y divide-sage-100 text-sm">
+                  <div className="flex items-start justify-between gap-4 py-2.5">
+                    <dt className="shrink-0 text-ink-muted">روش‌های ارسال</dt>
+                    <dd className="text-end leading-6 text-ink">{storePolicies.shipping.methods}</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 py-2.5">
+                    <dt className="text-ink-muted">هزینه ارسال</dt>
+                    <dd className="font-medium text-sage-700">{storePolicies.shipping.cost}</dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4 py-2.5">
+                    <dt className="shrink-0 text-ink-muted">تعویض سایز</dt>
+                    <dd className="text-end leading-6 text-ink">
+                      {storePolicies.exchange.allowed} {storePolicies.exchange.shippingCost}
+                    </dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4 py-2.5">
+                    <dt className="shrink-0 text-ink-muted">مرجوعی</dt>
+                    <dd className="text-end font-medium text-ink">{storePolicies.exchange.noReturn}</dd>
+                  </div>
+                </dl>
+                <p className="mt-3 text-xs leading-6 text-ink-muted">
+                  پشتیبانی و هماهنگی سفارش در تلگرام{" "}
+                  <a
+                    href={storeConfig.telegramUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-sage-700 underline-offset-4 hover:text-[#5E6E46] hover:underline"
+                  >
+                    {storeConfig.telegramHandle}
+                  </a>
+                </p>
+              </div>
             </div>
           ) : null}
         </div>

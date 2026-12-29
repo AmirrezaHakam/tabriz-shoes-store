@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: quiet
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!package-lock.json"
+    - "!.next/**"
+    - "!prisma/dev.db"
+    - "!demos/**"
+  path_instructions:
+    - path: "app/api/**/*.{ts,tsx}"
+      instructions: >
+        Prioritize OWASP Top 10:2025 (A01 server-side authorization/admin guards, A02 secrets/debug leaks,
+        A05 injection/XSS, A06 inventory/reservation race conditions and abuse limits, A10 fail-safe errors),
+        strict input validation, consistent error envelopes, timeouts, and idempotent order/reservation writes.
+    - path: "prisma/**/*.{prisma,sql,ts}"
+      instructions: >
+        Check migration safety, foreign keys and uniqueness constraints, atomic transactions for stock/orders,
+        concurrent update races (lost writes/overselling), index alignment, and N+1 queries.
+    - path: "lib/**/*.{ts,tsx}"
+      instructions: >
+        Focus on logic bugs, price/quantity/currency edge cases, Meilisearch query injection/sanitization,
+        error handling (no silent catches), and secret/env handling.
+    - path: "{app,components}/**/*.{ts,tsx}"
+      instructions: >
+        Focus on React/Next.js server-vs-client boundary leaks (never expose server secrets to client bundles),
+        XSS, loading/empty/error states, duplicate form submissions, and keyboard/ARIA accessibility.
+        Skip Tailwind formatting or style nitpicks.
+    - path: "**/*.{test,spec}.{ts,tsx}"
+      instructions: >
+        Flag weakened, skipped, or deleted assertions and missing edge-case/concurrency/failure-path tests.
+chat:
+  auto_reply: true

@@ -37,7 +37,7 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const DELIVERY_LABELS: Record<string, string> = {
-  SHIPPING: "ارسال پستی",
+  SHIPPING: "ارسال پستی / پیک",
   STORE_PICKUP: "تحویل حضوری در اصفهان",
 };
 
@@ -294,7 +294,7 @@ export function AdminDashboardClient({
           <div className="relative z-10">
             <p className="text-xs font-medium text-sage-700">مدیریت فروشگاه</p>
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-ink">
-              ورود به پنل کفش تبریز
+              ورود به پنل کیف و کفش تبریز
             </h1>
             <p className="mt-2 text-sm leading-6 text-ink-muted">
               برای مشاهده رزروهای پرو حضوری، سفارش‌ها و کنترل موجودی، رمز عبور مدیریت را وارد

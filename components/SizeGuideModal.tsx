@@ -74,7 +74,7 @@ function SizeGuideDialogBody({
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-extrabold text-ink">راهنمای سایز کفش تبریز</h2>
+          <h2 className="text-lg font-extrabold text-ink">راهنمای سایز کیف و کفش تبریز</h2>
           <p className="mt-1 text-xs text-ink-muted">
             طول پا را روی کاغذ علامت بزنید و با جدول EU مطابقت دهید.
           </p>

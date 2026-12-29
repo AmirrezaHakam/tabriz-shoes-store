@@ -57,7 +57,7 @@ export default function StoreMap() {
       .addTo(map)
       .bindPopup(
         `<div dir="rtl" lang="fa" style="font-family:inherit;min-width:180px;text-align:start;line-height:1.7">` +
-          `<strong style="display:block;margin-bottom:4px;color:#1F2617">کفش تبریز — اصفهان</strong>` +
+          `<strong style="display:block;margin-bottom:4px;color:#1F2617">${storeConfig.name} — ${storeConfig.city}</strong>` +
           `<span style="color:#525C46;font-size:12px">${storeConfig.address.line}</span>` +
           `</div>`,
       );
@@ -79,7 +79,7 @@ export default function StoreMap() {
       ref={containerRef}
       className="store-map-canvas relative z-0 h-72 w-full overflow-hidden rounded-[10px] border border-sage-100 bg-sage-50 sm:h-96"
       role="img"
-      aria-label={`نقشه فروشگاه کفش تبریز در اصفهان، ${storeConfig.address.line}`}
+      aria-label={`نقشه فروشگاه ${storeConfig.name} در ${storeConfig.city}، ${storeConfig.address.line}`}
     />
   );
 }

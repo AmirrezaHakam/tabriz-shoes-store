@@ -1,4 +1,4 @@
-# کفش تبریز — Editorial Design & Interaction Rules
+# کیف و کفش تبریز — Editorial Design & Interaction Rules
 
 This document governs every UI component and page in the storefront. Follow these rules strictly to avoid generic AI/SaaS dashboard aesthetics.
 
